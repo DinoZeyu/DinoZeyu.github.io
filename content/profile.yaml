@@ -23,15 +23,33 @@ photo: assets/profile.jpg
 # Paragraphs under your name on the home page. Plain text: this template does
 # not render links or Markdown inside the bio.
 bio:
+  # 1. Who I am.
   - en: >-
-      I am a Ph.D. student in Computer Science at Southern Methodist University,
-      advised by Dr. Jia Zhang and co-advised by Dr. Xihao Xie. I received my M.S.
-      in Data Science from Georgetown University and my B.S. in Applied Mathematics
-      from the University of California, Santa Barbara. My work spans machine
-      learning, data science, medical AI, and language-model reasoning.
+      Hi! 👋 I'm Zeyu Han, a Ph.D. student in Computer Science at Southern Methodist
+      University, advised by Dr. Jia Zhang and co-advised by Dr. Xihao Xie.
     zh: >-
-      我是南卫理公会大学（Southern Methodist University）计算机科学专业的博士生，导师为
-      Jia Zhang 博士，联合导师为 Xihao Xie 博士。此前，我在乔治城大学获得数据科学硕士学位，在加州大学圣塔芭芭拉分校获得应用数学学士学位。我的研究涉及机器学习、数据科学、医学人工智能与语言模型推理。
+      你好！👋 我是 Zeyu Han，南卫理公会大学（Southern Methodist University）计算机科学专业的博士生，导师为
+      Jia Zhang 博士，联合导师为 Xihao Xie 博士。
+  # 2. Research: the areas, then recent projects (keep in step with publications.yaml).
+  - en: >-
+      🔬 My research spans machine learning, data science, medical AI, and
+      language-model reasoning, with a recent focus on trustworthy learning from
+      imperfect data. Recent projects include Gold-Guided Critical Learning (GCL)
+      for training under corrupted labels and degraded features, multimodal models
+      for glaucoma risk stratification and report generation, and evidence
+      verification for retrieval-augmented generation.
+    zh: >-
+      🔬 我的研究涉及机器学习、数据科学、医学人工智能与语言模型推理，近期主要关注如何从不完美的数据中进行可信的学习。近期的工作包括：在标签被污染、特征退化时仍能稳健训练的
+      Gold-Guided Critical Learning（GCL），用于青光眼风险分层与报告生成的多模态模型，以及面向检索增强生成（RAG）的证据验证。
+  # 3. Background: degrees and teaching (details are on the CV page).
+  - en: >-
+      🎓 Before joining SMU, I received my M.S. in Data Science from Georgetown
+      University and my B.S. in Applied Mathematics from the University of
+      California, Santa Barbara. I have also been a teaching assistant for courses
+      on machine learning deployment, statistical learning, software engineering,
+      and computer networks.
+    zh: >-
+      🎓 来 SMU 之前，我在乔治城大学获得数据科学硕士学位，在加州大学圣塔芭芭拉分校获得应用数学学士学位。我还担任过机器学习部署、统计学习、软件工程和计算机网络等课程的助教。
 # Not shown on the default home page; used for search-engine structured data.
 interests:
   - { en: Machine learning, zh: 机器学习 }
