@@ -1,0 +1,67 @@
+# GitHub Pages deployment of the static build.
+# Intentionally ungated — it needs only GITHUB_TOKEN, and the sample
+# content makes the build self-sufficient. On the template repo it publishes
+# the official demo site (and doubles as a real deploy test on every push);
+# on an instance repo the same workflow publishes the user's site.
+# Set the SITE_URL repository variable to the public URL; a project-pages
+# URL (user.github.io/repo) is handled — the build derives base from its path.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    # `master` is this repository's default branch (the template only lists
+    # `main`). scripts/upgrade-from-template.sh restores the template's copy of
+    # this file — put `master` back after an upgrade.
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Turns Pages on for repos that never visited the Pages settings —
+      # removes the one manual step between "Use this template" and a live site.
+      - id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # SITE_URL falls back to the Pages URL GitHub reports (user.github.io/repo
+      # or the custom domain), so a fresh instance needs no variable at all;
+      # its path becomes the Astro base.
+      - run: pnpm build:static
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+      # Documentation site, published under <site>/docs/ — template repository only.
+      - run: pnpm docs:build && rm -rf dist/docs && cp -r website/dist dist/docs
+        if: github.event.repository.is_template
+        env:
+          DOCS_SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

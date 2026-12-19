@@ -1,0 +1,15 @@
+dist/
+.offprint/
+.astro/
+node_modules/
+coverage/
+website/src/content/
+website/dist/
+website/.astro/
+pnpm-lock.yaml
+content/
+
+# hand-maintained prose and configuration, not code — do not churn
+*.md
+site.yaml
+

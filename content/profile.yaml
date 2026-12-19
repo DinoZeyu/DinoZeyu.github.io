@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema/profile.schema.json
+#
+# Who you are. Every part of the site (home header, footer, CV page, structured
+# data) reads the author from this file. Only `name` is required; a field that
+# is left out simply does not render.
+# Bilingual fields take either one string or { en: …, zh: … }.
+name: Zeyu Han
+# Spellings of your own name that get bolded in publication author lists.
+nameVariants: [Zeyu Han, Z. Han]
+role:
+  en: Ph.D. Student in Computer Science, Southern Methodist University
+  zh: 南卫理公会大学计算机科学博士生
+field:
+  en: Machine Learning · Medical AI · Language-Model Reasoning
+  zh: 机器学习 · 医学人工智能 · 语言模型推理
+affiliation:
+  en: Department of Computer Science, Southern Methodist University
+  zh: 南卫理公会大学计算机科学系
+location: { en: 'Dallas, TX', zh: 美国达拉斯 }
+email: zeyuhan@smu.edu
+# Portrait: a path under content/assets (assets/…) or an absolute URL.
+photo: assets/profile.jpg
+# Paragraphs under your name on the home page. Plain text: this template does
+# not render links or Markdown inside the bio.
+bio:
+  - en: >-
+      I am a Ph.D. student in Computer Science at Southern Methodist University,
+      advised by Dr. Jia Zhang and co-advised by Dr. Xihao Xie. I received my M.S.
+      in Data Science from Georgetown University and my B.S. in Applied Mathematics
+      from the University of California, Santa Barbara. My work spans machine
+      learning, data science, medical AI, and language-model reasoning.
+    zh: >-
+      我是南卫理公会大学（Southern Methodist University）计算机科学专业的博士生，导师为
+      Jia Zhang 博士，联合导师为 Xihao Xie 博士。此前，我在乔治城大学获得数据科学硕士学位，在加州大学圣塔芭芭拉分校获得应用数学学士学位。我的研究涉及机器学习、数据科学、医学人工智能与语言模型推理。
+# Not shown on the default home page; used for search-engine structured data.
+interests:
+  - { en: Machine learning, zh: 机器学习 }
+  - { en: Data science, zh: 数据科学 }
+  - { en: Medical AI, zh: 医学人工智能 }
+  - { en: Language-model reasoning, zh: 语言模型推理 }
+# Quick links after Email and CV on the home page; also shown in the footer.
+# Add Google Scholar, ORCID, … here: { label: Google Scholar, href: 'https://…', kind: scholar }
+links:
+  - { label: GitHub, href: 'https://github.com/DinoZeyu', kind: github }

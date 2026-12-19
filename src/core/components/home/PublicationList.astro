@@ -1,0 +1,45 @@
+---
+import siteConfig from '../../config/current'
+import { langPrefix } from '../../config/nav'
+import { useTranslations } from '../../i18n'
+import type { Publication } from '../../schema'
+import PublicationRowBuiltin from '../PublicationRow.astro'
+import { resolveWidget } from '../../widgets/registry'
+import PlainSection from './PlainSection.astro'
+
+// Barron-style publication rows (A2): thumbnail left, then title → authors
+// (self bolded) → venue in italics + year + award → a lowercase link row.
+interface Props {
+  lang: string
+  title: string
+  publications: Publication[]
+}
+
+const { lang, title, publications } = Astro.props
+const t = useTranslations(lang)
+const prefix = langPrefix(siteConfig, lang)
+// publications.detail: false — plain titles, no per-publication pages.
+const detail = siteConfig.modules.publications.detail !== false
+const PublicationRow = resolveWidget('publication-row', PublicationRowBuiltin)
+---
+
+<PlainSection
+  part="publication-list"
+  title={title}
+  moreHref={`${prefix}/publications`}
+  moreLabel={t('home.allPublications')}
+>
+  <div data-part="pub-list" class="space-y-7">
+    {
+      publications.map((pub) => (
+        <PublicationRow
+          publication={pub}
+          lang={lang}
+          thumbnail
+          cite
+          href={detail ? `${prefix}/publications/${pub.key}` : undefined}
+        />
+      ))
+    }
+  </div>
+</PlainSection>

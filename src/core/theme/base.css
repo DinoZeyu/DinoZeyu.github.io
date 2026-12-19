@@ -1,0 +1,594 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Token-agnostic typographic base. Color/radius tokens and font
+   stacks arrive from the resolved theme: BaseLayout injects them as
+   :root/.dark CSS variables from the theme's theme.json (plus the user's
+   theme.tokens overrides); the theme's own theme.css loads its fonts.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Stacks come from the theme manifest (injected as *-stack variables). */
+  --font-sans: var(--font-sans-stack);
+  --font-serif: var(--font-serif-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 3px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  /* Applied by ThemeToggle only for the duration of a scheme switch: colors
+     cross-fade instead of hard-cutting. Not permanent — a resident
+     transition would slow every hover and tint the initial paint. */
+  html.theme-transition,
+  html.theme-transition * {
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      fill 0.25s ease,
+      stroke 0.25s ease !important;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Reserve the scrollbar gutter: without this, short pages (no scrollbar)
+       render the centered layout ~15px to the right of long pages. */
+    scrollbar-gutter: stable;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01';
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 8px;
+  }
+  *:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Voice presets. BaseLayout stamps the active theme's voice on <html>
+   (data-density / data-labels / data-photo); components carry semantic
+   classes and these rules give them the compact/plain look by default and
+   the airy/mono-caps look under the paper-style attributes. All of this sits
+   in the components layer: a theme's theme.css (unlayered) overrides any of
+   it, and so do utilities on the element.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* page rhythm */
+  .page-top {
+    @apply pt-8 lg:pt-10;
+  }
+  [data-density='airy'] .page-top {
+    @apply pt-16 lg:pt-24;
+  }
+  .article-top {
+    @apply pt-8 lg:pt-10;
+  }
+  [data-density='airy'] .article-top {
+    @apply pt-14 lg:pt-20;
+  }
+  .page-head {
+    @apply pb-6;
+  }
+  [data-density='airy'] .page-head {
+    @apply pb-10;
+  }
+  .section-gap {
+    @apply mt-8;
+  }
+  [data-density='airy'] .section-gap {
+    @apply mt-12;
+  }
+  .list-tools {
+    @apply mt-6;
+  }
+  [data-density='airy'] .list-tools {
+    @apply mt-10;
+  }
+  .post-row-pad {
+    @apply py-5;
+  }
+  [data-density='airy'] .post-row-pad {
+    @apply py-8;
+  }
+  .site-footer--stack {
+    @apply mt-14;
+  }
+  [data-density='airy'] .site-footer--stack {
+    @apply mt-24;
+  }
+  .site-footer__body {
+    @apply py-7;
+  }
+  [data-density='airy'] .site-footer__body {
+    @apply py-10;
+  }
+  .article-toc {
+    @apply xl:mt-12;
+  }
+  [data-density='airy'] .article-toc {
+    @apply xl:mt-24;
+  }
+
+  /* page & article heads */
+  .page-title {
+    @apply font-serif text-3xl tracking-tight;
+  }
+  [data-density='airy'] .page-title {
+    @apply text-4xl sm:text-5xl;
+  }
+  [data-density='airy'] .kicker + .page-title {
+    @apply mt-4;
+  }
+  .page-lede {
+    @apply mt-2 font-serif text-base leading-relaxed text-muted-foreground;
+  }
+  [data-density='airy'] .page-lede {
+    @apply mt-4 text-lg;
+  }
+  .article-head {
+    @apply border-b border-border pb-6;
+  }
+  [data-density='airy'] .article-head {
+    @apply pb-8;
+  }
+  .article-head--after-link {
+    @apply mt-4;
+  }
+  [data-density='airy'] .article-head--after-link {
+    @apply mt-6;
+  }
+  .article-title {
+    @apply font-serif text-[2rem] leading-[1.15] tracking-tight;
+  }
+  [data-density='airy'] .article-title {
+    @apply text-4xl sm:text-[2.75rem];
+  }
+  .article-head > * + .article-title {
+    @apply mt-2;
+  }
+  [data-density='airy'] .article-head > * + .article-title {
+    @apply mt-3;
+  }
+  .article-lede {
+    @apply mt-2 font-serif text-lg leading-relaxed text-muted-foreground;
+  }
+  [data-density='airy'] .article-lede {
+    @apply mt-4 text-xl;
+  }
+
+  /* label register */
+  .kicker {
+    @apply text-sm text-muted-foreground;
+  }
+  [data-labels='mono-caps'] .kicker {
+    @apply font-mono text-xs tracking-[0.2em] text-primary uppercase;
+  }
+  .ui-label {
+    @apply text-sm;
+  }
+  [data-labels='mono-caps'] .ui-label {
+    @apply font-mono text-xs tracking-[0.12em] uppercase;
+  }
+  .ui-meta {
+    @apply text-sm;
+  }
+  [data-labels='mono-caps'] .ui-meta {
+    @apply font-mono text-xs;
+  }
+  .ui-caption {
+    @apply text-xs;
+  }
+  [data-labels='mono-caps'] .ui-caption {
+    @apply font-mono text-[11px];
+  }
+  .ui-heading {
+    @apply text-sm font-semibold;
+  }
+  [data-labels='mono-caps'] .ui-heading {
+    @apply font-mono text-xs font-normal tracking-[0.2em] uppercase;
+  }
+  .ui-heading-sm {
+    @apply text-xs font-semibold;
+  }
+  [data-labels='mono-caps'] .ui-heading-sm {
+    @apply font-mono text-[11px] font-normal tracking-[0.14em] uppercase;
+  }
+  .section-label {
+    @apply mb-4 font-serif text-lg font-semibold;
+  }
+  [data-labels='mono-caps'] .section-label {
+    @apply mb-6 font-mono text-xs font-normal tracking-[0.2em] text-muted-foreground uppercase;
+  }
+  [data-photo='grayscale-hover'] .hero-photo {
+    @apply grayscale transition-all duration-500;
+  }
+  [data-photo='grayscale-hover'] .group:hover .hero-photo {
+    @apply grayscale-0;
+  }
+
+  /* Profile photo: shown at its own proportions between --photo-min-ratio
+     and --photo-max-ratio (height ÷ width); only beyond that range is it
+     cropped, centred. The layout sets the frame's width; the frame is a
+     size container so the bounds can be written in its width. Themes may
+     change both variables. */
+  .photo-frame {
+    container-type: inline-size;
+  }
+  .profile-photo {
+    --photo-min-ratio: 0.75;
+    --photo-max-ratio: 1.4;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: calc(100cqw * var(--photo-min-ratio));
+    max-height: calc(100cqw * var(--photo-max-ratio));
+    object-fit: cover;
+  }
+}
+/* ---------------------------------------------------------------------------
+   Prose — typeset article body produced by the markdown pipeline.
+   --------------------------------------------------------------------------- */
+.prose {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size, 1.0625rem);
+  /* Bare URLs as link text and other unbroken runs must wrap, not overflow. */
+  overflow-wrap: anywhere;
+  line-height: 1.72;
+  color: var(--foreground);
+  font-weight: 380;
+}
+.prose > * + * {
+  margin-top: 1.35em;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6rem;
+}
+.prose h2 {
+  font-size: 1.7rem;
+  margin-top: 2.4em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+.prose h3 {
+  font-size: 1.34rem;
+  margin-top: 2em;
+}
+.prose h4 {
+  font-size: 1.12rem;
+  margin-top: 1.6em;
+}
+.prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  transition: text-decoration-color 0.15s ease;
+}
+.prose a:hover {
+  text-decoration-color: var(--primary);
+}
+.prose strong {
+  font-weight: 640;
+}
+.prose blockquote {
+  border-left: 2px solid var(--primary);
+  padding-left: 1.25rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+.prose ul {
+  list-style: none;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1.1rem;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose ol li::marker {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-inline: auto;
+}
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-block: 2.5em;
+}
+/* Wide tables scroll inside the column instead of stretching the page (the
+   mobile viewport e2e guards this); real content produced 2-column tables
+   with long cells. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+}
+.prose th {
+  background-color: var(--muted);
+  font-weight: 600;
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--muted);
+  padding: 0.12em 0.4em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+  overflow-x: auto;
+}
+.prose pre code {
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Shiki dual themes: light colors are inlined; .dark switches to the vars
+   emitted by the offprint-dark theme (see core/content/shiki-themes.ts). */
+.dark .prose pre.shiki,
+.dark .prose pre.shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* In-post references */
+.prose .references {
+  margin-top: 3em;
+  border-top: 1px solid var(--border);
+  padding-top: 0.5em;
+  font-size: 0.95rem;
+}
+.prose .references h2 {
+  border-bottom: none;
+  font-size: 1.1rem;
+  margin-top: 1em;
+}
+.prose .references ol {
+  color: var(--muted-foreground);
+}
+.prose .citation a {
+  text-decoration-style: dotted;
+}
+
+/* Footnotes */
+.prose section[data-footnotes] {
+  margin-top: 3em;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5em;
+  font-size: 0.95rem;
+  color: var(--muted-foreground);
+}
+
+/* Directive containers (:::note / :::warning / :::theorem{title="…"} …).
+   The mono label shows the directive name, overridden by a title attribute. */
+.prose .directive {
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  background-color: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.prose .directive::before {
+  content: attr(data-directive);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5em;
+}
+.prose .directive[data-title]::before {
+  content: attr(data-title);
+}
+.prose .directive > * + * {
+  margin-top: 0.75em;
+}
+.prose .directive-warning {
+  border-left-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.prose .directive-warning::before {
+  color: var(--primary);
+}
+.prose .directive-theorem,
+.prose .directive-lemma,
+.prose .directive-proposition,
+.prose .directive-corollary,
+.prose .directive-definition {
+  background-color: transparent;
+  border-left-color: var(--foreground);
+  font-style: italic;
+}
+.prose .directive-theorem::before,
+.prose .directive-lemma::before,
+.prose .directive-proposition::before,
+.prose .directive-corollary::before,
+.prose .directive-definition::before {
+  color: var(--foreground);
+  font-style: normal;
+}
+.prose .directive-proof {
+  background-color: transparent;
+  border-left-color: var(--border);
+}
+.prose .directive-proof::after {
+  content: '∎';
+  display: block;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+
+/* Heading anchor links (rehype-autolink-headings) */
+.prose .heading-anchor {
+  margin-left: 0.4em;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* KaTeX: tame the default 1.21em scale, which assumes an ordinary text face —
+   against Newsreader's small optical size it renders oversized, inflates the
+   line boxes, and makes leading uneven. */
+.prose .katex {
+  font-size: 1.05em;
+}
+/* Display math keeps a slightly larger size and scrolls instead of overflowing. */
+.prose .katex-display .katex {
+  font-size: 1.15em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Print — turns the CV route into a clean, ink-on-paper document for
+   "Download PDF" (window.print → Save as PDF). Chrome is stripped away.
+   --------------------------------------------------------------------------- */
+@media print {
+  /* Only the site chrome — article/CV headers must print. */
+  .site-header,
+  .site-footer,
+  .print-hide {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+  .border-border,
+  [class*='border-t'],
+  [class*='border-b'] {
+    border-color: #ccc !important;
+  }
+  .text-muted-foreground {
+    color: #444 !important;
+  }
+  .text-primary {
+    color: #000 !important;
+  }
+  section,
+  article,
+  li {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 1.6cm;
+  }
+}

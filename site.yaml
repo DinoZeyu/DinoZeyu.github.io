@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=schema/site-config.schema.json
+#
+# Site configuration: what the site looks like. No content lives here.
+#   who you are                 content/profile.yaml
+#   what the pages show         content/  (publications, CV, news, pages)
+#   the home page's layout      content/home.yaml
+# Every key is validated at build time: a typo fails the build and names the line.
+# Bilingual values take one string or { en: …, zh: … }.
+# Every available option, with examples: docs/en/guide/configuration.md
+
+# ── Modules: false removes the page, its navigation entry and its code ───────
+modules:
+  # No posts yet. Set to true (and add Markdown under content/posts/, or connect
+  # Notion: docs/en/guide/sync.md) to get a Writing section and site search.
+  blog: false
+  pages: true
+  publications:
+    description:
+      en: Conference and journal papers, with links to the paper, code and slides where available.
+      zh: 会议与期刊论文；如有论文、代码与幻灯片链接，一并列出。
+  projects: false
+  # The CV page is built from content/cv.yaml and the publication list.
+  cv: true
+
+# ── Navigation, in order ─────────────────────────────────────────────────────
+nav:
+  - { module: home }
+  - { module: publications }
+  - { module: cv }
+  - { page: winnie, label: { en: Miscellanea, zh: 杂记 } }
+
+# ── Header: a plain navigation row; the name is already on the home page ─────
+header:
+  title: false
+  subtitle: false
+
+# ── Languages: English at the root, Chinese under /zh ────────────────────────
+i18n:
+  default: en
+  locales: [en, zh]
+
+# ── Addresses of the previous site → their new homes ─────────────────────────
+redirects:
+  /winnie.html: /winnie
+  /data/Zeyu_Han_CV.pdf: /assets/Zeyu_Han_CV.pdf

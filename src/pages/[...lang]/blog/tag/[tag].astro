@@ -1,0 +1,59 @@
+---
+import siteConfig from '../../../../core/config/current'
+import BlogIndex from '../../../../core/components/BlogIndex.astro'
+import { getProvider } from '../../../../core/content'
+import { resolveLocalized } from '../../../../core/schema'
+import { filterSlug, fromFilterSlug } from '../../../../core/content/filter-slug'
+import { tagsForLanguage } from '../../../../core/content/posts-view'
+import { moduleCopy, moduleMetaDescription } from '../../../../core/config/copy'
+import { termAlternates } from '../../../../core/seo/alternates'
+import BaseLayout from '../../../../core/components/BaseLayout.astro'
+
+export async function getStaticPaths() {
+  if (!siteConfig.modules.blog.enabled) return []
+  // Each language routes only the tags its own display list carries — a
+  // globally derived set produced empty pages (per-language list rule).
+  const posts = await getProvider().listPosts()
+  return siteConfig.i18n.locales.flatMap((locale) =>
+    tagsForLanguage(posts, locale).map(({ tag }) => ({
+      params: {
+        lang: locale === siteConfig.i18n.default ? undefined : locale,
+        tag: filterSlug(tag),
+      },
+    })),
+  )
+}
+
+const { lang: langParam, tag: tagParam = '' } = Astro.params
+const lang = langParam ?? siteConfig.i18n.default
+if (
+  !siteConfig.modules.blog.enabled ||
+  !siteConfig.i18n.locales.includes(lang) ||
+  langParam === siteConfig.i18n.default
+) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const posts = await getProvider().listPosts()
+const tags = tagsForLanguage(posts, lang).map(({ tag }) => tag)
+const activeTag = fromFilterSlug(tags, tagParam)
+if (activeTag === undefined) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+const copy = moduleCopy(siteConfig, 'blog', lang)
+const metaDescription = moduleMetaDescription(
+  siteConfig,
+  'blog',
+  lang,
+  resolveLocalized((await getProvider().getProfile()).name, lang, siteConfig.i18n.default) ?? '',
+)
+---
+
+<BaseLayout
+  lang={lang}
+  title={`#${activeTag} · ${copy.title}`}
+  description={metaDescription}
+  alternates={termAlternates(siteConfig, posts, 'tag', activeTag)}
+>
+  <BlogIndex lang={lang} activeTag={activeTag} />
+</BaseLayout>

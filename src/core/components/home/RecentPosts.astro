@@ -1,0 +1,65 @@
+---
+import siteConfig from '../../config/current'
+import { langPrefix } from '../../config/nav'
+import type { PostSummary } from '../../content/provider'
+import { useTranslations } from '../../i18n'
+import { themeVoice } from '../../theme/current'
+import { resolveWidget } from '../../widgets/registry'
+import PostRowBuiltin from '../PostRow.astro'
+import PlainSection from './PlainSection.astro'
+import SectionShell from './SectionShell.astro'
+
+interface Props {
+  lang: string
+  title: string
+  posts: PostSummary[]
+}
+
+const { lang, title, posts } = Astro.props
+const t = useTranslations(lang)
+const prefix = langPrefix(siteConfig, lang)
+
+const postHref = (post: { urlname: string; lang: string }) =>
+  `${langPrefix(siteConfig, post.lang)}/blog/${post.urlname}`
+
+// The section frame follows the theme's voice (A3): the plain academic
+// heading in scholar-like themes, the label-column shell in paper.
+const plain = themeVoice.labels === 'plain'
+const PostRow = resolveWidget('post-row', PostRowBuiltin)
+---
+
+{
+  plain && (
+    <PlainSection
+      part="recent-posts"
+      title={title}
+      moreHref={`${prefix}/blog`}
+      moreLabel={t('home.allPosts')}
+    >
+      <div data-part="post-list" class="divide-y divide-border">
+        {posts.map((post) => (
+          <PostRow post={post} lang={lang} href={postHref(post)} variant="compact" />
+        ))}
+      </div>
+    </PlainSection>
+  )
+}
+
+{
+  !plain && (
+    <SectionShell part="recent-posts" label={title}>
+      <a
+        slot="aside"
+        href={`${prefix}/blog`}
+        class="font-mono text-xs text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+      >
+        {t('home.allPosts')}
+      </a>
+      <div data-part="post-list" class="divide-y divide-border">
+        {posts.map((post) => (
+          <PostRow post={post} lang={lang} href={postHref(post)} variant="compact" />
+        ))}
+      </div>
+    </SectionShell>
+  )
+}

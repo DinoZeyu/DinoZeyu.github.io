@@ -1,0 +1,14 @@
+# Never bake secrets or local cruft into image layers (security audit).
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+node_modules
+dist
+.offprint
+.vercel
+.lighthouseci
+playwright-report
+*.log
+.DS_Store

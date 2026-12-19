@@ -1,0 +1,142 @@
+{
+  "name": "offprint",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pluggable academic personal website: homepage + blog + projects + CV. Content authored in Notion, published as markdown.",
+  "license": "MIT",
+  "author": "Q <mouwumou@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mouwumou/Offprint.git"
+  },
+  "bugs": "https://github.com/mouwumou/Offprint/issues",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm run build:static",
+    "build:static": "cross-env RUNTIME_MODE=static astro build && node scripts/postbuild-pagefind.mjs",
+    "build:server": "cross-env RUNTIME_MODE=server astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "e2e": "playwright test --config e2e/playwright.config.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "sync": "tsx src/sync/cli.ts",
+    "lhci": "lhci autorun --config=e2e/lighthouserc.cjs",
+    "check:live": "node scripts/check-live.mjs",
+    "gen:schema": "tsx scripts/gen-config-schema.ts",
+    "release:main": "bash scripts/release-main.sh",
+    "theme:check": "bash scripts/theme-check.sh",
+    "docs:collect": "node website/collect.mjs",
+    "docs:dev": "pnpm docs:collect && astro dev --root website",
+    "docs:build": "pnpm docs:collect && astro build --root website"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ],
+    "overrides": {
+      "tmp": ">=0.2.6",
+      "fflate": ">=0.7.5",
+      "uuid": ">=11.1.1",
+      "qs": ">=6.16.0",
+      "fast-uri": ">=3.1.6"
+    }
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.4",
+    "@astrojs/react": "^6.0.4",
+    "@astrojs/sitemap": "^3.7.3",
+    "@citation-js/core": "^0.8.2",
+    "@citation-js/plugin-csl": "^0.8.2",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@shikijs/rehype": "^4.4.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.2",
+    "chokidar": "^5.0.0",
+    "gray-matter": "^4.0.3",
+    "hast-util-to-string": "^3.0.1",
+    "katex": "^0.16.47",
+    "minisearch": "^7.2.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-slug": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "satori": "^0.33.3",
+    "shiki": "^4.4.3",
+    "tailwindcss": "^4.3.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/starlight": "^0.42.0",
+    "@axe-core/playwright": "^4.13.0",
+    "@elog/cli": "1.0.0-beta.2",
+    "@elog/plugin-from-notion": "1.0.0-beta.2",
+    "@elog/plugin-to-local": "1.0.0-beta.2",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.3.0",
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.62.1",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.9.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-astro": "^3.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "fontaine": "^0.8.1",
+    "globals": "^17.11.0",
+    "pagefind": "^1.5.2",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.11"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 100,
+    "plugins": [
+      "prettier-plugin-astro"
+    ],
+    "overrides": [
+      {
+        "files": "*.astro",
+        "options": {
+          "parser": "astro"
+        }
+      }
+    ]
+  }
+}

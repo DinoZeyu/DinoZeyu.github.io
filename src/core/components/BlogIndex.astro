@@ -1,0 +1,144 @@
+---
+import config from '../config/current'
+import { container } from '../config/layout'
+import { langPrefix } from '../config/nav'
+import { getProvider } from '../content'
+import { filterSlug } from '../content/filter-slug'
+import { markdownStats } from '../content/markdown'
+import { postsForLanguage, tagsForLanguage } from '../content/posts-view'
+import { recentlyUpdated } from '../content/related'
+import { moduleCopy } from '../config/copy'
+import { useTranslations } from '../i18n'
+import { themeVoice } from '../theme/current'
+import { resolveWidget } from '../widgets/registry'
+import PostRowBuiltin from './PostRow.astro'
+
+interface Props {
+  lang: string
+  activeTag?: string | undefined
+  activeCategory?: string | undefined
+}
+
+const { lang, activeTag, activeCategory } = Astro.props
+const t = useTranslations(lang)
+const prefix = langPrefix(config, lang)
+const provider = getProvider()
+
+const all = postsForLanguage(await provider.listPosts(), lang)
+const posts = all
+  .filter((post) => (activeTag === undefined ? true : post.tags.includes(activeTag)))
+  .filter((post) =>
+    activeCategory === undefined ? true : post.categories.includes(activeCategory),
+  )
+const tags = tagsForLanguage(await provider.listPosts(), lang)
+
+const rows = await Promise.all(
+  posts.map(async (post) => {
+    const full = await provider.getPost(post.urlname, post.lang)
+    return { post, minutes: full ? markdownStats(full.body).readingTimeMinutes : 1 }
+  }),
+)
+
+const postHref = (post: { urlname: string; lang: string }) =>
+  `${langPrefix(config, post.lang)}/blog/${post.urlname}`
+
+const PostRow = resolveWidget('post-row', PostRowBuiltin)
+const copy = moduleCopy(config, 'blog', lang)
+const updatedPosts =
+  activeTag === undefined && activeCategory === undefined
+    ? recentlyUpdated(await provider.listPosts(), lang)
+    : []
+---
+
+<div class:list={[container, 'pb-6', 'page-top']}>
+  <header data-part="page-head" class="max-w-2xl">
+    {
+      themeVoice.labels === 'mono-caps' && (
+        <p data-part="page-kicker" class="kicker">
+          {t('blog.kicker')}
+        </p>
+      )
+    }
+    <h1 data-part="page-title" class="page-title">
+      {copy.title}
+    </h1>
+    {
+      copy.description && (
+        <p data-part="page-lede" class="page-lede">
+          {copy.description}
+        </p>
+      )
+    }
+  </header>
+
+  <!-- Tag filter: state carried by the URL path, no client state -->
+  <nav
+    data-part="post-filter"
+    aria-label={t('blog.filter')}
+    class:list={['flex flex-wrap items-center gap-2 border-y border-border py-4', 'list-tools']}
+  >
+    <span class:list={['mr-1 text-muted-foreground', 'ui-heading-sm']}>
+      {t('blog.filter')}
+    </span>
+    <a
+      href={`${prefix}/blog`}
+      class:list={[
+        'rounded-full px-3 py-1 font-mono text-xs tracking-wide transition-colors',
+        activeTag === undefined && activeCategory === undefined
+          ? 'bg-primary text-primary-foreground'
+          : 'border border-border text-muted-foreground hover:text-foreground',
+      ]}
+    >
+      {t('blog.all')}
+    </a>
+    {
+      tags.map(({ tag, count }) => (
+        <a
+          href={`${prefix}/blog/tag/${encodeURIComponent(filterSlug(tag))}`}
+          class:list={[
+            'rounded-full px-3 py-1 font-mono text-xs tracking-wide transition-colors',
+            activeTag === tag
+              ? 'bg-primary text-primary-foreground'
+              : 'border border-border text-muted-foreground hover:text-foreground',
+          ]}
+        >
+          {tag}
+          <span class="ml-1.5 opacity-60">{count}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    updatedPosts.length > 0 && (
+      <aside data-part="post-updated" class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span class:list={['text-muted-foreground', 'ui-heading-sm']}>
+          {t('blog.recentlyUpdated')}
+        </span>
+        {updatedPosts.map((entry) => (
+          <a
+            href={postHref(entry)}
+            class="font-serif text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+          >
+            {entry.title}
+          </a>
+        ))}
+      </aside>
+    )
+  }
+
+  <div data-part="post-list" class="mt-4 divide-y divide-border">
+    {
+      rows.map(({ post, minutes }) => (
+        <PostRow post={post} lang={lang} href={postHref(post)} minutes={minutes} variant="full" />
+      ))
+    }
+    {
+      rows.length === 0 && (
+        <p class="py-16 text-center font-serif text-muted-foreground">
+          {t('blog.noPostsTagged').replace('{tag}', activeTag ?? activeCategory ?? '')}
+        </p>
+      )
+    }
+  </div>
+</div>

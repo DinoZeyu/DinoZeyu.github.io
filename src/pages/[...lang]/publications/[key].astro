@@ -1,0 +1,134 @@
+---
+import siteConfig from '../../../core/config/current'
+import { themeVoice } from '../../../core/theme/current'
+import Authors from '../../../core/components/Authors.astro'
+import BaseLayout from '../../../core/components/BaseLayout.astro'
+import PublicationLinks from '../../../core/components/PublicationLinks.astro'
+import { langPrefix } from '../../../core/config/nav'
+import { getProvider } from '../../../core/content'
+import CiteDialog from '../../../core/components/CiteDialog'
+import { citationFormats } from '../../../core/cite/formats'
+import { useTranslations } from '../../../core/i18n'
+import { resolveLocalized } from '../../../core/schema'
+import { uniformAlternates } from '../../../core/seo/alternates'
+import { highwireMeta } from '../../../core/seo/highwire'
+import { scholarlyArticlesJsonLd } from '../../../core/seo/jsonld'
+
+export async function getStaticPaths() {
+  if (!siteConfig.modules.publications.enabled || siteConfig.modules.publications.detail === false)
+    return []
+  const publications = await getProvider().listPublications()
+  return siteConfig.i18n.locales.flatMap((locale) =>
+    publications.map((pub) => ({
+      params: {
+        lang: locale === siteConfig.i18n.default ? undefined : locale,
+        key: pub.key,
+      },
+    })),
+  )
+}
+
+const { lang: langParam, key = '' } = Astro.params
+const lang = langParam ?? siteConfig.i18n.default
+if (
+  !siteConfig.modules.publications.enabled ||
+  siteConfig.modules.publications.detail === false ||
+  !siteConfig.i18n.locales.includes(lang) ||
+  langParam === siteConfig.i18n.default
+) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const publication = (await getProvider().listPublications()).find((pub) => pub.key === key)
+if (publication === undefined) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const t = useTranslations(lang)
+const prefix = langPrefix(siteConfig, lang)
+const r = (value: Parameters<typeof resolveLocalized>[0]) =>
+  resolveLocalized(value, lang, siteConfig.i18n.default)
+const title = r(publication.title) ?? publication.key
+const abstract = r(publication.abstract)
+const meta = highwireMeta(siteConfig, publication, lang)
+const formats = citationFormats(publication, lang)
+const citeLabels = {
+  cite: t('pub.cite'),
+  copy: t('cite.copy'),
+  copied: t('cite.copied'),
+  close: t('cite.close'),
+}
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={abstract ??
+    `${publication.authors.join(', ')} — ${publication.venue}, ${publication.year}.`}
+  alternates={uniformAlternates(siteConfig, `/publications/${publication.key}`)}
+  jsonLd={scholarlyArticlesJsonLd(siteConfig, [publication], lang)}
+>
+  <Fragment slot="head">
+    {meta.map((entry) => <meta name={entry.name} content={entry.content} />)}
+  </Fragment>
+
+  <article data-part="pub-detail" class="article-top mx-auto w-full max-w-3xl px-5 pb-20 sm:px-8">
+    <a
+      href={`${prefix}/publications`}
+      data-part="pub-back"
+      class="ui-label text-muted-foreground transition-colors hover:text-primary"
+    >
+      {t('pub.backToList')}
+    </a>
+
+    <header data-part="pub-head" class="article-head article-head--after-link">
+      {
+        themeVoice.labels === 'mono-caps' ? (
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="font-mono text-xs text-primary">{publication.year}</span>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              {publication.venue}
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+              {publication.type}
+            </span>
+            {publication.award && (
+              <span class="rounded-full border border-primary/40 px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] text-primary uppercase">
+                {publication.award}
+              </span>
+            )}
+          </div>
+        ) : (
+          <p class="text-sm text-muted-foreground">
+            <i>{publication.venue}</i>, {publication.year} · {publication.type}
+            {publication.award && (
+              <span class="font-medium text-foreground"> · {publication.award}</span>
+            )}
+          </p>
+        )
+      }
+      <h1 data-part="pub-title" class="article-title">
+        {title}
+      </h1>
+      <Authors authors={publication.authors} />
+      <PublicationLinks publication={publication} lang={lang} />
+      <div class="mt-4">
+        <CiteDialog
+          client:load
+          formats={formats}
+          labels={citeLabels}
+          mono={themeVoice.labels === 'mono-caps'}
+        />
+      </div>
+    </header>
+
+    {
+      abstract && (
+        <section data-part="pub-abstract" class="mt-10">
+          <h2 class:list={['text-muted-foreground', 'ui-heading']}>{t('pub.abstract')}</h2>
+          <p class="mt-4 font-serif text-lg leading-relaxed">{abstract}</p>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

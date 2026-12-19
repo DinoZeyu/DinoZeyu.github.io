@@ -1,0 +1,65 @@
+# Server mode: the site renders on request from a content volume that a
+# sync sidecar keeps fresh. Publishing latency: seconds via the Notion
+# webhook, or one SYNC_INTERVAL via polling. Until the first sync lands the
+# site serves a "content is syncing" page.
+#
+# Lives at the repository root on purpose: Compose reads `.env` from the
+# directory of the compose file, so `cp .env.example .env` here is enough.
+#
+#   docker compose -f compose.server.yaml up -d --build
+services:
+  site:
+    build:
+      context: .
+      dockerfile: docker/site.Dockerfile
+      args:
+        # Baked into the build (canonical/feeds/sitemap); runtime env alone
+        # cannot set it.
+        SITE_URL: ${SITE_URL:-https://example.com}
+    environment:
+      RUNTIME_MODE: server
+      CONTENT_STORE: fs
+      CONTENT_DIR: /content
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      SITE_URL: ${SITE_URL:-https://example.com}
+      # /api/sync runs the sync CLI inside this container, so it needs the
+      # same Notion credentials as the sidecar.
+      NOTION_TOKEN: ${NOTION_TOKEN:-}
+      NOTION_DB: ${NOTION_DB:-}
+      DEFAULT_LANG: ${DEFAULT_LANG:-en}
+      SYNC_PAGES: ${SYNC_PAGES:-false}
+      NOTION_WEBHOOK_SECRET: ${NOTION_WEBHOOK_SECRET:-}
+    volumes:
+      # rw: /api/sync runs the sync CLI inside this container.
+      - content:/content
+    ports:
+      - '${SITE_PORT:-4321}:4321'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:4321/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  sync:
+    build:
+      context: .
+      dockerfile: docker/sync.Dockerfile
+    command: ['sh', 'scripts/sync-server-loop.sh']
+    environment:
+      NOTION_TOKEN: ${NOTION_TOKEN:-}
+      NOTION_DB: ${NOTION_DB:-}
+      DEFAULT_LANG: ${DEFAULT_LANG:-en}
+      IMAGE_PLATFORM: ${IMAGE_PLATFORM:-local}
+      SYNC_PAGES: ${SYNC_PAGES:-false}
+      CONTENT_DIR: /content
+      SYNC_INTERVAL: ${SYNC_INTERVAL:-300}
+      REVALIDATE_URL: http://site:4321/api/revalidate
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+    volumes:
+      - content:/content
+    depends_on: [site]
+    restart: unless-stopped
+
+volumes:
+  content:
