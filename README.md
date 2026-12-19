@@ -13,7 +13,7 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | CV: education, experience, teaching | `content/cv.yaml` (its publication list comes from `publications.yaml`) |
 | Blocks on the home page | `content/home.yaml` |
 | The Miscellanea page | `content/pages/winnie.en.md` and `content/pages/winnie.zh.md` |
-| Images, slides and other files | `content/assets/`, published under `/assets/…` |
+| Images and other files | `content/assets/`, published under `/assets/…` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
@@ -33,13 +33,12 @@ Append an entry to `content/publications.yaml`:
   arxiv: '2701.00001' # the id, not a URL
   doi: 10.1234/example # the id, not a URL
   code: https://github.com/…
-  slides: https://dinozeyu.github.io/assets/slides/han2027example-slides.pdf
-  thumbnail: assets/publications/example.svg
+  thumbnail: assets/publications/example.png
   abstract: { en: One or two sentences., zh: 一两句话。 }
 ```
 
-- `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, as in the `slides` line above. Those addresses need updating if the site moves to another domain.
-- Thumbnails are shown at 150 × 94 px and cropped to fit, so draw them at about 16:10.
+- `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, for example `https://dinozeyu.github.io/assets/…`. Those addresses need updating if the site moves to another domain.
+- Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, each cut from a figure of the paper itself. Two are schematics drawn for this site, because those papers have no public PDF: `cat-net.png` and `maboost.png`. Replace them with a real figure when one is at hand.
 - `Zeyu Han` in an author list is set in bold. Other spellings to match are listed under `nameVariants` in `content/profile.yaml`.
 - The BibTeX in the Cite dialog is generated from these fields. Add a `bibtex: |` block to supply your own, for example to include pages and publisher.
 
@@ -87,4 +86,4 @@ The script replaces everything except `site.yaml`, `content/`, `extensions/`, `R
 
 ## License
 
-The site engine is Offprint, under the MIT license in `LICENSE`. That license covers the code only. The text, photos, slides and papers in `content/` remain the property of their authors.
+The site engine is Offprint, under the MIT license in `LICENSE`. That license covers the code only. The text, photos and paper figures in `content/` remain the property of their authors and publishers.

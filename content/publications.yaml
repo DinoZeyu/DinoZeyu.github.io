@@ -24,7 +24,7 @@
   selected: true
   doi: 10.1109/cyber-ai70573.2026.11755220
   code: https://github.com/DinoZeyu/AI-Critical-Learning
-  thumbnail: assets/publications/gcl.svg
+  thumbnail: assets/publications/gcl.png
   abstract:
     en: >-
       Decouples reliability evaluation from model optimization: a frozen evaluator
@@ -52,7 +52,7 @@
   selected: true
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2503.18297'
-  thumbnail: assets/publications/cat-net.svg
+  thumbnail: assets/publications/cat-net.png
   abstract:
     en: Uses adaptive co-attention and a Triple-LSTM module to translate medical images into structured reports.
     zh: 利用自适应协同注意力与三重 LSTM 模块，将医学图像转化为结构化报告。
@@ -78,7 +78,7 @@
   selected: true
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2508.03750'
-  thumbnail: assets/publications/glaboost.svg
+  thumbnail: assets/publications/glaboost.png
   abstract:
     en: Fuses structured clinical indicators, image features, and textual descriptions for interpretable glaucoma risk prediction.
     zh: 融合结构化临床指标、图像特征与文本描述，实现可解释的青光眼风险预测。
@@ -103,7 +103,7 @@
   type: conference
   doi: 10.18653/2026.findings-emnlp.796
   arxiv: '2605.26663'
-  thumbnail: assets/publications/nei-cap.svg
+  thumbnail: assets/publications/nei-cap.png
   abstract:
     en: Audits how different constructions of insufficient-evidence examples shape fact-verification behavior.
     zh: 审视“证据不足”样本的不同构造方式如何影响事实核查模型的行为。
@@ -131,7 +131,7 @@
   doi: 10.1109/prai70962.2026.11809116
   arxiv: '2605.03534'
   code: https://github.com/mouwumou/SURE-RAG
-  thumbnail: assets/publications/sure-rag.svg
+  thumbnail: assets/publications/sure-rag.png
   abstract:
     en: Aggregates claim-evidence verification signals to decide when retrieved evidence is sufficient for safe RAG answers.
     zh: 聚合“论断—证据”验证信号，判断检索到的证据是否足以支撑 RAG 安全作答。
@@ -158,7 +158,7 @@
   arxiv: '2509.23617'
   code: https://github.com/VikiXie/SatMar8
   data: https://github.com/VikiXie/SatMar8
-  thumbnail: assets/publications/biovessel.svg
+  thumbnail: assets/publications/biovessel.jpg
   abstract:
     en: Introduces an unsupervised, biologically guided approach for retinal vessel segmentation in OCTA imagery.
     zh: 提出一种无监督、由生物学先验引导的方法，用于 OCTA 图像中的视网膜血管分割。
@@ -182,7 +182,7 @@
   venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
   type: conference
   doi: 10.1109/prai70962.2026.11809241
-  thumbnail: assets/publications/maboost.svg
+  thumbnail: assets/publications/maboost.png
   abstract:
     en: Combines sequence representations with gradient boosted trees for hybrid predictive modeling.
     zh: 将序列表示与梯度提升树相结合，构建混合预测模型。
@@ -207,7 +207,7 @@
   selected: true
   doi: 10.5755/j01.itc.54.1.39713
   pdf: https://itc.ktu.lt/index.php/ITC/article/download/39713/16892
-  thumbnail: assets/publications/synthetic-math.svg
+  thumbnail: assets/publications/synthetic-math.png
   abstract:
     en: Studies how AI-generated synthetic data can improve language models' mathematical reasoning performance.
     zh: 研究 AI 生成的合成数据如何提升语言模型的数学推理能力。
@@ -232,7 +232,7 @@
   type: conference
   doi: 10.1109/bibe66822.2025.00121
   arxiv: '2510.10037'
-  thumbnail: assets/publications/glaucoma-report.svg
+  thumbnail: assets/publications/glaucoma-report.png
   abstract:
     en: Generates glaucoma diagnostic reports by combining fundus imagery, clinical data, and dual-attention sequence modeling.
     zh: 结合眼底图像、临床数据与双注意力序列建模，自动生成青光眼诊断报告。

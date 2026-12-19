@@ -16,8 +16,8 @@ modules:
   pages: true
   publications:
     description:
-      en: Conference and journal papers, with links to the paper, code and slides where available.
-      zh: 会议与期刊论文；如有论文、代码与幻灯片链接，一并列出。
+      en: Conference and journal papers, with links to the paper and code where available.
+      zh: 会议与期刊论文；如有论文与代码链接，一并列出。
   projects: false
   # The CV page is built from content/cv.yaml and the publication list.
   cv: true
