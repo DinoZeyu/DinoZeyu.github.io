@@ -38,7 +38,7 @@ Append an entry to `content/publications.yaml`:
 ```
 
 - `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, for example `https://dinozeyu.github.io/assets/…`. Those addresses need updating if the site moves to another domain.
-- Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, each cut from a figure of the paper itself. Two are schematics drawn for this site, because those papers have no public PDF: `cat-net.png` and `maboost.png`. Replace them with a real figure when one is at hand.
+- Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, most of them cut from a figure of the paper itself. Three are schematics drawn for this site, because those papers have no public PDF: `gcl.png` (drawn from the algorithm in the code repository's README), `cat-net.png` and `maboost.png`. Replace them with a real figure when one is at hand.
 - `Zeyu Han` in an author list is set in bold. Other spellings to match are listed under `nameVariants` in `content/profile.yaml`.
 - The BibTeX in the Cite dialog is generated from these fields. Add a `bibtex: |` block to supply your own, for example to include pages and publisher.
 
