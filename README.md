@@ -34,9 +34,11 @@ Append an entry to `content/publications.yaml`:
   doi: 10.1234/example # the id, not a URL
   code: https://github.com/…
   thumbnail: assets/publications/example.png
-  abstract: { en: One or two sentences., zh: 一两句话。 }
+  abstract: >-
+    The abstract of the paper, copied word for word.
 ```
 
+- `abstract` is the paper's own abstract, not a summary of it. It is shown on the paper's page, and the same text is used for both languages. In a `>-` block, break lines at spaces only: a line break is read as one space.
 - `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, for example `https://dinozeyu.github.io/assets/…`. Those addresses need updating if the site moves to another domain.
 - Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, most of them cut from a figure of the paper itself. Three are schematics drawn for this site, because those papers have no public PDF: `gcl.png` (drawn from the algorithm in the code repository's README), `cat-net.png` and `maboost.png`. Replace them with a real figure when one is at hand.
 - `Zeyu Han` in an author list is set in bold. Other spellings to match are listed under `nameVariants` in `content/profile.yaml`.

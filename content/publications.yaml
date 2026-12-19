@@ -10,7 +10,8 @@
 #   award      a short note after the venue (used here for equal contribution)
 #   doi, arxiv ids only; pdf / code / data / slides / poster / video / website: full URLs
 #   thumbnail  picture beside the entry on the home page (assets/…, about 16:10)
-#   abstract   shown on the paper's own page; one string or { en, zh }
+#   abstract   the paper's own abstract, word for word (not a summary); shown on
+#              the paper's own page in both languages
 #   bibtex     optional; when left out, BibTeX is generated from the fields above
 #   selected   true marks a paper for a "selected only" home list (home.yaml)
 
@@ -25,13 +26,24 @@
   doi: 10.1109/cyber-ai70573.2026.11755220
   code: https://github.com/DinoZeyu/AI-Critical-Learning
   thumbnail: assets/publications/gcl.png
-  abstract:
-    en: >-
-      Decouples reliability evaluation from model optimization: a frozen evaluator
-      trained on a small trusted gold set scores every training sample and scales
-      its gradient, keeping training robust to corrupted labels and degraded
-      features.
-    zh: 将可靠性评估与模型优化解耦：用少量可信“金标”数据训练并冻结一个评估器，由它为每个训练样本打分并调节其梯度贡献，使训练在标签被污染、特征退化时依然稳健。
+  abstract: >-
+    Developing trustworthy AI systems requires learning algorithms that remain reliable
+    under imperfect supervision, including corrupted labels, degraded features, and
+    mixed-quality data. We propose Gold-Guided Critical Learning (GCL), a robust
+    optimization framework that decouples reliability evaluation from model optimization
+    through a frozen evaluator trained on a small set of trusted gold data. During
+    training, the evaluator assesses how consistent each training sample is with trusted
+    knowledge, using prediction confidence and representation-level prototype similarity.
+    A non-negative critical controller then selectively regulates gradient contributions,
+    and a gold stability loss preserves reliable knowledge throughout training. By
+    preventing unreliable supervision from directly dominating parameter updates, GCL
+    improves the robustness and trustworthiness of model optimization without relabeling
+    samples, estimating noise transition matrices, or performing bilevel optimization.
+    Experimental results on fourteen corruption settings across STL-10 and Flower-102 show
+    an average improvement of 18.1 percentage points over noisy-training baselines and
+    performance exceeding the clean-training reference in eight settings. The proposed
+    framework offers a practical and general strategy for building trustworthy AI systems
+    capable of learning reliably from imperfect real-world data.
   bibtex: |
     @inproceedings{han2026gcl,
       author = {Han, Zeyu and Xie, Xihao and Zhang, Jia},
@@ -53,9 +65,19 @@
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2503.18297'
   thumbnail: assets/publications/cat-net.png
-  abstract:
-    en: Uses adaptive co-attention and a Triple-LSTM module to translate medical images into structured reports.
-    zh: 利用自适应协同注意力与三重 LSTM 模块，将医学图像转化为结构化报告。
+  abstract: >-
+    Medical report generation requires specialized expertise that general large models
+    often fail to accurately capture. Moreover, the inherent repetition and similarity in
+    medical data make it difficult for models to extract meaningful features, resulting in
+    a tendency to overfit. So in this paper, we propose a multimodal model, Co-Attention
+    Triple-LSTM Network (CA-TriNet), a deep learning model that combines transformer
+    architectures with a Multi-LSTM network. Its Co-Attention module synergistically links
+    a vision transformer with a text transformer to better differentiate medical images
+    with similarities, augmented by an adaptive weight operator to catch and amplify image
+    labels with minor similarities. Furthermore, its Triple-LSTM module refines generated
+    sentences using targeted image objects. Extensive evaluations over three public
+    datasets have demonstrated that CA-TriNet outperforms state-of-the-art models in terms
+    of comprehensive ability, even pre-trained large language models on some metrics.
   bibtex: |
     @inproceedings{han2026catnet,
       author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
@@ -79,9 +101,19 @@
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2508.03750'
   thumbnail: assets/publications/glaboost.png
-  abstract:
-    en: Fuses structured clinical indicators, image features, and textual descriptions for interpretable glaucoma risk prediction.
-    zh: 融合结构化临床指标、图像特征与文本描述，实现可解释的青光眼风险预测。
+  abstract: >-
+    Early and accurate glaucoma detection is critical to prevent irreversible vision loss,
+    yet existing AI methods often rely on unimodal inputs and lack interpretability. We
+    present GlaBoost, a multimodal gradient boosting framework that unifies three
+    complementary signals for glaucoma risk prediction: fundus image embeddings from a
+    pretrained convolutional encoder, free-text neuroretinal rim assessments encoded by a
+    transformer-based language model, and structured ophthalmic biomarkers. These
+    modalities are fused into a single representation and classified by an enhanced
+    XGBoost model. On two real-world annotated datasets, GlaBoost consistently outperforms
+    unimodal and generic multimodal baselines. Feature importance analysis highlights the
+    cup-to-disc ratio, rim thinning, and the ISNT rule as the dominant predictors,
+    yielding clinically consistent and interpretable decisions. GlaBoost offers a
+    transparent and scalable foundation for multimodal decision support in ophthalmology.
   bibtex: |
     @inproceedings{han2026glaboost,
       author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
@@ -104,9 +136,24 @@
   doi: 10.18653/2026.findings-emnlp.796
   arxiv: '2605.26663'
   thumbnail: assets/publications/nei-cap.png
-  abstract:
-    en: Audits how different constructions of insufficient-evidence examples shape fact-verification behavior.
-    zh: 审视“证据不足”样本的不同构造方式如何影响事实核查模型的行为。
+  abstract: >-
+    Evidence absence is not evidence insufficiency, but fact verification benchmarks can
+    make them observationally similar. The Not Enough Information (NEI) label is often
+    operationalized through constructed evidence conditions, and that choice silently
+    determines what a verifier learns. We introduce NEI-CAP, a construction-aware
+    diagnostic protocol for insufficient-evidence evaluation. Each NEI example carries the
+    construction family that produced it; NEI-CAP audits shortcut cues, validates hard
+    cases through human adjudication, and tests whether competence transfers across
+    constructions. We instantiate the protocol on SciFact, with FEVER and HoVer as bounded
+    external controls. Across these settings, NEI competence does not transfer reliably:
+    encoder verifiers and an instruction-tuned decoder trained on shortcut-prone
+    constructions fail to recognize semantically related insufficient evidence, and
+    mixed-construction training narrows but does not close the gap. Fixed-claim
+    diagnostics further show that the evidence condition shifts confidence in the
+    reference Support/Refute label, not only NEI recall, so an aggregate NEI score can
+    hide which problem a model has actually solved. We therefore recommend reporting the
+    construction family alongside the score, and distill the results into a checklist for
+    benchmarks that carry an insufficient-evidence label.
   bibtex: |
     @inproceedings{qiu2026neicap,
       author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
@@ -132,9 +179,28 @@
   arxiv: '2605.03534'
   code: https://github.com/mouwumou/SURE-RAG
   thumbnail: assets/publications/sure-rag.png
-  abstract:
-    en: Aggregates claim-evidence verification signals to decide when retrieved evidence is sufficient for safe RAG answers.
-    zh: 聚合“论断—证据”验证信号，判断检索到的证据是否足以支撑 RAG 安全作答。
+  abstract: >-
+    Retrieval-augmented generation (RAG) grounds answers in retrieved passages, yet
+    relevance does not guarantee sufficiency: a topical passage may still fail to justify
+    the answer. We study evidence sufficiency verification for selective RAG answering, in
+    which a verifier receives a question, a candidate answer, and retrieved evidence and
+    decides whether the evidence supports, refutes, or is insufficient for the answer,
+    answering only when support is established. We present SURE-RAG, an aggregation
+    protocol that treats evidence sufficiency as a set-level property: missing hops and
+    unresolved conflicts cannot be detected by scoring passages independently. A shared
+    claim-evidence verifier produces a local relation distribution for each (claim,
+    passage) pair, which SURE-RAG aggregates into four interpretable answer-level feature
+    blocks (coverage, relation strength, uncertainty, and retrieval), producing a
+    three-way decision and an auditable selective score. We evaluate on HotpotQA-RAG v3, a
+    controlled multi-hop benchmark, under an artifact-aware protocol (shortcut baselines,
+    counterfactual swaps, no-oracle checks, and GPT-4o audits). Calibrated SURE-RAG
+    attains 0.9075 Macro-F1 (raw 0.8951 ± 0.0069), well above DeBERTa mean-pooling
+    (0.6516) and a GPT-4o judge (0.7284), and on par with a strong concat cross-encoder
+    (0.8888 ± 0.0109) while remaining fully auditable. At 30% coverage, risk falls from
+    0.2588 to 0.1642, a 37% relative reduction. As a boundary-mapping experiment, we
+    contrast SURE-RAG with GPT-4o on HaluBench unsafe detection: the ranking reverses
+    (0.3343 vs. 0.7389 unsafe-F1), indicating that controlled sufficiency verification and
+    natural hallucination detection are distinct problems.
   bibtex: |
     @inproceedings{qiu2026surerag,
       author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
@@ -159,9 +225,25 @@
   code: https://github.com/VikiXie/SatMar8
   data: https://github.com/VikiXie/SatMar8
   thumbnail: assets/publications/biovessel.jpg
-  abstract:
-    en: Introduces an unsupervised, biologically guided approach for retinal vessel segmentation in OCTA imagery.
-    zh: 提出一种无监督、由生物学先验引导的方法，用于 OCTA 图像中的视网膜血管分割。
+  abstract: >-
+    Structural changes in retinal blood vessels are critical biomarkers for the onset and
+    progression of glaucoma and other ocular diseases. However, current vessel
+    segmentation approaches largely rely on supervised learning and extensive manual
+    annotations, which are costly, error-prone, and difficult to obtain in optical
+    coherence tomography angiography. Here we present BioVessel-Net, an unsupervised
+    generative framework that integrates vessel biostatistics with adversarial refinement
+    and a radius-guided segmentation strategy. Unlike pixel-based methods, BioVessel-Net
+    directly models vascular structures with biostatistical coherence, achieving accurate
+    and explainable vessel extraction without labeled data or high-performance computing.
+    To support training and evaluation, we introduce RetinaMix, a new benchmark dataset of
+    2D and 3D OCTA images with high-resolution vessel details from diverse populations.
+    Experimental results demonstrate that BioVessel-Net achieves near-perfect segmentation
+    accuracy across RetinaMix and existing datasets, substantially outperforming
+    state-of-the-art supervised and semi-supervised methods. Together, BioVessel-Net and
+    RetinaMix provide a label-free, computationally efficient, and clinically
+    interpretable solution for retinal vessel analysis, with broad potential for glaucoma
+    monitoring, blood flow modeling, and progression prediction. Code and dataset are
+    available: https://github.com/VikiXie/SatMar8.
   bibtex: |
     @article{huang2026biovessel,
       author = {Huang, Cheng and Xie, Weizheng and Gao, Fan and Liu, Yutong and Wu, Ruoling and Han, Zeyu and Qiu, Jingxi and Wang, Xiangxiang and Yang, Zhenglin and Wang, Hao and Yu, Yongbin},
@@ -183,9 +265,23 @@
   type: conference
   doi: 10.1109/prai70962.2026.11809241
   thumbnail: assets/publications/maboost.png
-  abstract:
-    en: Combines sequence representations with gradient boosted trees for hybrid predictive modeling.
-    zh: 将序列表示与梯度提升树相结合，构建混合预测模型。
+  abstract: >-
+    Timely disclosure compliance is essential for maintaining fairness in financial
+    markets, yet detecting delayed trading violations at scale remains a challenging
+    sequential prediction problem. We propose MaBoost, a hybrid architecture designed
+    specifically for delayed trading violation detection by integrating a Mamba-based
+    structured state space encoder with gradient boosted decision trees. The state space
+    module captures long-range temporal dependencies in historical trading sequences,
+    modeling behavioral evolution patterns associated with delayed disclosures. The
+    resulting compact sequence representations are subsequently processed by an XGBoost
+    classifier to learn nonlinear decision boundaries tailored to violation detection. By
+    decoupling temporal representation learning from structured decision optimization,
+    MaBoost effectively models sequential behavioral signals while preserving strong
+    discriminative capability for rule-based compliance tasks. Experimental results
+    demonstrate that MaBoost achieves consistently superior and balanced performance in
+    delayed trading violation detection compared with traditional statistical and deep
+    sequence models, highlighting the effectiveness of hybrid state space-boosting
+    frameworks for regulatory risk identification.
   bibtex: |
     @inproceedings{liu2026maboost,
       author = {Liu, Yadi and Ma, Xiaoli and Li, Jize and Han, Zeyu and Qiu, Jingxi and Moe, Ye Aung and Ma, Yao and Shen, Yilan and Huang, Cheng},
@@ -208,9 +304,22 @@
   doi: 10.5755/j01.itc.54.1.39713
   pdf: https://itc.ktu.lt/index.php/ITC/article/download/39713/16892
   thumbnail: assets/publications/synthetic-math.png
-  abstract:
-    en: Studies how AI-generated synthetic data can improve language models' mathematical reasoning performance.
-    zh: 研究 AI 生成的合成数据如何提升语言模型的数学推理能力。
+  abstract: >-
+    Current large language models (LLMs) training involves extensive training data and
+    computing resources to handle multiple natural language processing (NLP) tasks. This
+    paper endeavors to assist individuals to compose feasible mathematical
+    question-answering (QA) language models in specific fields. We leveraged Gretel.ai, a
+    feasible data generation platform, to generate high-quality mathematical QA data
+    covering several areas, including definitions, theorems, and calculations related to
+    linear algebra and abstract algebra. After fine-tuning through Open-AI infrastructure,
+    GPT-3 performed significant improvements on accuracy, achieving a roughly 18.2%
+    increase in abstract algebra benchmark, approximately 1.6x improvement on linear
+    algebra theorems benchmark, and approximately 24.0% increase on linear algebra
+    calculations benchmark. And small language models (SLMs) such as LLama-2-7B/13B and
+    Mistral-7B have outstanding around 2x accuracy advancements in linear algebra
+    calculations. This study demonstrates the potential for individuals to develop
+    customized SLMs for specialized mathematical domains using synthetic data generation
+    and fine-tuning techniques.
   bibtex: |
     @article{han2025synthetic,
       author = {Han, Zeyu and Jiang, Weiwei},
@@ -232,10 +341,28 @@
   type: conference
   doi: 10.1109/bibe66822.2025.00121
   arxiv: '2510.10037'
+  code: https://github.com/CH-YellowOrange/DA-SPL
   thumbnail: assets/publications/glaucoma-report.png
-  abstract:
-    en: Generates glaucoma diagnostic reports by combining fundus imagery, clinical data, and dual-attention sequence modeling.
-    zh: 结合眼底图像、临床数据与双注意力序列建模，自动生成青光眼诊断报告。
+  abstract: >-
+    Generative AI for automated glaucoma diagnostic report generation faces two
+    predominant challenges: content redundancy in narrative outputs and inadequate
+    highlighting of pathologically significant features including optic disc cupping,
+    retinal nerve fiber layer defects, and visual field abnormalities. These limitations
+    primarily stem from current multimodal architectures' insufficient capacity to extract
+    discriminative structural-textural patterns from fundus imaging data while maintaining
+    precise semantic alignment with domain-specific terminology in comprehensive clinical
+    reports. To overcome these constraints, we present the Dual-Attention Semantic
+    Parallel-LSTM Network (DA-SPL), an advanced multimodal generation framework that
+    synergistically processes both fundus imaging and supplementary visual inputs. DA-SPL
+    employs an Encoder-Decoder structure augmented with the novel joint dual-attention
+    mechanism in the encoder for cross-modal feature refinement, the parallelized LSTM
+    decoder architecture for enhanced temporal-semantic consistency, and the specialized
+    label enhancement module for accurate disease-relevant term generation. Rigorous
+    evaluation on standard glaucoma datasets demonstrates DA-SPL's consistent superiority
+    over state-of-the-art models across quantitative metrics. DA-SPL exhibits exceptional
+    capability in extracting subtle pathological indicators from multimodal inputs while
+    generating diagnostically precise reports that exhibit strong concordance with
+    clinical expert annotations. Code is here: https://github.com/CH-YellowOrange/DA-SPL.
   bibtex: |
     @inproceedings{huang2025glaucoma,
       author = {Huang, Cheng and Xie, Weizheng and Han, Zeyu and Lee, Tsengdar and Kooner, Karanjit and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},

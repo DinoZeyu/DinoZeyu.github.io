@@ -39,6 +39,7 @@ interests:
   - { en: Medical AI, zh: 医学人工智能 }
   - { en: Language-model reasoning, zh: 语言模型推理 }
 # Quick links after Email and CV on the home page; also shown in the footer.
-# Add Google Scholar, ORCID, … here: { label: Google Scholar, href: 'https://…', kind: scholar }
+# Add ORCID, … here in the same form: { label: ORCID, href: 'https://…', kind: orcid }
 links:
+  - { label: Google Scholar, href: 'https://scholar.google.com/citations?user=_3AetQYAAAAJ&hl=en', kind: scholar }
   - { label: GitHub, href: 'https://github.com/DinoZeyu', kind: github }
