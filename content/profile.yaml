@@ -45,11 +45,13 @@ bio:
   - en: >-
       🎓 Before joining SMU, I received my M.S. in Data Science from Georgetown
       University and my B.S. in Applied Mathematics from the University of
-      California, Santa Barbara. I have also been a teaching assistant for courses
-      on machine learning deployment, statistical learning, software engineering,
-      and computer networks.
+      California, Santa Barbara. In Fall 2026 I taught CS 5321 Machine Learning at
+      SMU as the instructor, and I have been a teaching assistant for courses on
+      machine learning deployment, statistical learning, software engineering, and
+      computer networks.
     zh: >-
-      🎓 来 SMU 之前，我在乔治城大学获得数据科学硕士学位，在加州大学圣塔芭芭拉分校获得应用数学学士学位。我还担任过机器学习部署、统计学习、软件工程和计算机网络等课程的助教。
+      🎓 来 SMU 之前，我在乔治城大学获得数据科学硕士学位，在加州大学圣塔芭芭拉分校获得应用数学学士学位。2026 年秋季学期，我在 SMU 担任 CS 5321
+      机器学习的任课教师；此前还担任过机器学习部署、统计学习、软件工程和计算机网络等课程的助教。
 # Not shown on the default home page; used for search-engine structured data.
 interests:
   - { en: Machine learning, zh: 机器学习 }
