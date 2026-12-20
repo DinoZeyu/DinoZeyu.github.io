@@ -13,8 +13,10 @@ import { resolveLocalized } from '../../../core/schema'
 import { uniformAlternates } from '../../../core/seo/alternates'
 import { highwireMeta } from '../../../core/seo/highwire'
 import { scholarlyArticlesJsonLd } from '../../../core/seo/jsonld'
-// Local change (not in the Offprint template): the figure on the paper page. See README.md.
+// Local change (not in the Offprint template): the figure and the report on the paper page.
+// See README.md.
 import PublicationFigure from '../../../../extensions/components/PublicationFigure.astro'
+import PublicationReport from '../../../../extensions/components/PublicationReport.astro'
 
 export async function getStaticPaths() {
   if (!siteConfig.modules.publications.enabled || siteConfig.modules.publications.detail === false)
@@ -134,5 +136,7 @@ const citeLabels = {
         </section>
       )
     }
+
+    <PublicationReport publication={publication} lang={lang} />
   </article>
 </BaseLayout>

@@ -9,6 +9,7 @@
 | `pages/` | 独立页面（about、now…），markdown + front-matter | 你手编 |
 | `home.yaml` | 首页从上到下的排布（块与顺序）；删掉即用内置默认 | 你手编 |
 | `publications.yaml` | 出版物列表 | 你手编 |
+| `reports/` | 论文详情页摘要下面的“论文解读”：每篇论文、每种语言一个 Markdown 文件，文件名 `<论文 key>.<语言>.md`（如 `han2026gcl.zh.md`）。本站自加，不属于模板的内容约定，写法见根目录 `README.md` 的 “Write the report of a paper” | 你手编 |
 | `projects.yaml` | 项目列表 | 你手编 |
 | `cv.yaml` | CV（JSON Resume 格式 + 双语/教学等扩展） | 你手编 |
 | `news.yaml` | 首页"近况"条目（可选） | 你手编 |

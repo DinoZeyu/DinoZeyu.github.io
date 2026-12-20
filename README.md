@@ -10,11 +10,12 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | --- | --- |
 | Name, title, photo, bio, links | `content/profile.yaml` |
 | Papers | `content/publications.yaml` |
+| The report on a paper's page (“Overview”) | `content/reports/<paper key>.en.md` and `<paper key>.zh.md` |
 | CV: education, experience, teaching | `content/cv.yaml` (its publication list comes from `publications.yaml`) |
 | Blocks on the home page | `content/home.yaml` |
 | The Miscellanea page | `content/pages/winnie.en.md` and `content/pages/winnie.zh.md` |
 | Images and other files | `content/assets/`, published under `/assets/…` |
-| How the figure on a paper's page is drawn | `extensions/components/PublicationFigure.astro` |
+| How the figure and the report on a paper's page are drawn | `extensions/components/PublicationFigure.astro` and `PublicationReport.astro` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
@@ -47,6 +48,22 @@ Append an entry to `content/publications.yaml`:
 - `figure` is the picture on the paper's own page, between the links and the abstract; a click on it opens the image file. Use the whole figure that the thumbnail is cut from, about 1600 px wide, in `content/assets/publications/figures/`. `figureCaption` is the caption printed with that figure, in the paper's own words (only its first sentence when the caption runs long); like other text fields it takes one string or `{ en: …, zh: … }`. Both fields are optional: a paper without `figure` has no picture on its page. A `figure` path that points to no file stops the build. For the two schematics the figure is the same drawing at full size, and its caption says “schematic” where the others quote the paper; the drawings are rendered from `figures/cat-net.svg` and `figures/maboost.svg` (to 1600 px wide for the figure, 600 px for the thumbnail).
 - `Zeyu Han` in an author list is set in bold. Other spellings to match are listed under `nameVariants` in `content/profile.yaml`.
 - The BibTeX in the Cite dialog is generated from these fields. Add a `bibtex: |` block to supply your own, for example to include pages and publisher.
+
+### Write the report of a paper
+
+Below the abstract, a paper's page shows a report under the heading “Overview” (“论文解读” on the Chinese page): the problem the paper takes on, how the method works and what the experiments show, in more detail than the abstract and in the language of the page. The abstract above it stays the paper's own text.
+
+The report is Markdown, one file per paper and language, named after the paper's `key`:
+
+```text
+content/reports/han2027example.en.md
+content/reports/han2027example.zh.md
+```
+
+- A paper that has only the English file shows it on the Chinese page as well. A paper with no file has no report. A file whose name matches no `key`, or no language of the site, stops the build.
+- Start the headings at `##`. The reports written so far use `## The problem`, `## The approach`, `## Experiments and results` and `## Takeaways` (`## 研究问题`, `## 方法`, `## 实验与结果`, `## 小结`), and at most one small table.
+- Take every statement and every number from the paper. The first line of a file is a comment, `<!-- Source: … -->`, that says what the report was written from; it is not shown on the page. Two reports, `han2026catnet` and `liu2026maboost`, were written from the abstract alone and should be rewritten when the paper is at hand. `han2026gcl` was written from the abstract, the talk slides and the README of the code repository.
+- Markdown to watch: text between two `$` signs is set as a formula, so write “5 US dollars”; `~text~` is struck through; a colon directly followed by a word (`:note`) starts a directive, so keep the space after a colon; HTML tags are removed. In Chinese, keep the punctuation outside the bold marks (`**术语**：说明`), or the bold may not close.
 
 ### Add a news item
 
@@ -88,19 +105,26 @@ pnpm install --frozen-lockfile && pnpm sync validate && pnpm build:static
 The script replaces everything except `site.yaml`, `content/`, `extensions/`, `README.md`, `CLAUDE.md` and `.env*`. This repository changes two of the files it replaces, so both changes have to be made again after an upgrade (`git diff` shows them as removed lines):
 
 - `.github/workflows/deploy-pages.yml`: add `master` back to `on.push.branches`, or pushes stop deploying the site.
-- `src/pages/[...lang]/publications/[key].astro`: the template's paper page has no place for a figure, so two lines are added to it. Without them the site still builds, but the paper pages lose their figure.
+- `src/pages/[...lang]/publications/[key].astro`: the template's paper page has no place for a figure or a report, so four lines are added to it. Without them the site still builds, but the paper pages lose their figure and their report.
 
   ```astro
   import PublicationFigure from '../../../../extensions/components/PublicationFigure.astro'
+  import PublicationReport from '../../../../extensions/components/PublicationReport.astro'
   ```
 
-  at the end of the imports, and
+  at the end of the imports,
 
   ```astro
   <PublicationFigure publication={publication} lang={lang} />
   ```
 
-  between `</header>` and the abstract.
+  between `</header>` and the abstract, and
+
+  ```astro
+  <PublicationReport publication={publication} lang={lang} />
+  ```
+
+  after the abstract, just before `</article>`.
 
 One more thing to know before running it:
 

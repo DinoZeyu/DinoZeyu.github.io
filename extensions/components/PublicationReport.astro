@@ -1,0 +1,81 @@
+---
+// The report on a paper's own page: a walk through the paper (problem, method, results),
+// longer than the abstract and written in the page's language. Site-local: not part of
+// the Offprint template.
+//
+// The template's paper page has no place for it, and that page is not one of the
+// replaceable widgets, so src/pages/[...lang]/publications/[key].astro renders this
+// component through two added lines (README.md, "Upgrade from the template": they have
+// to be put back after a template upgrade).
+//
+// The text is Markdown, one file per paper and language:
+//   content/reports/<paper key>.<language>.md      e.g. reports/han2026gcl.zh.md
+// A paper without a file in the page's language shows the one in the default language;
+// a paper with no file at all shows no report. Headings in the file start at "##".
+import siteConfig from '../../src/core/config/current'
+import { getProvider, getStore } from '../../src/core/content'
+import { renderMarkdown } from '../../src/core/content/markdown'
+import type { Publication } from '../../src/core/schema'
+import { katexCss } from '../../src/core/theme/katex'
+
+interface Props {
+  publication: Publication
+  lang: string
+}
+
+const DIR = 'reports'
+const HEADING: Record<string, string> = { en: 'Overview', zh: '论文解读' }
+
+const { publication, lang } = Astro.props
+const store = getStore()
+const { locales, default: fallbackLang } = siteConfig.i18n
+
+// A report whose file name matches no paper or no language of the site would never be
+// shown, and nobody would notice. Stop the build instead.
+const keys = new Set((await getProvider().listPublications()).map((entry) => entry.key))
+for (const path of await store.list(DIR)) {
+  if (!path.endsWith('.md')) continue
+  const [, key, locale] = /^([^/]+)\.([^./]+)\.md$/.exec(path.slice(DIR.length + 1)) ?? []
+  if (key === undefined || !keys.has(key)) {
+    throw new Error(
+      `content/${path}: no paper in content/publications.yaml has this key. ` +
+        'A report file is named <paper key>.<language>.md',
+    )
+  }
+  if (locale === undefined || !locales.includes(locale)) {
+    throw new Error(
+      `content/${path}: "${locale}" is not a language of this site (${locales.join(', ')})`,
+    )
+  }
+}
+
+let reportLang = lang
+let markdown = await store.read(`${DIR}/${publication.key}.${lang}.md`)
+if (markdown === null && lang !== fallbackLang) {
+  reportLang = fallbackLang
+  markdown = await store.read(`${DIR}/${publication.key}.${fallbackLang}.md`)
+}
+const rendered = markdown === null ? undefined : await renderMarkdown(markdown)
+
+// The report sits below the page's own h2 labels ("Abstract", "Overview"), so its
+// headings move one level down: "## Method" in the file is an h3 on the page.
+const html = rendered?.html.replace(
+  /<(\/?)h([1-5])(?=[\s>])/g,
+  (_tag, slash: string, level: string) => `<${slash}h${Number(level) + 1}`,
+)
+---
+
+{
+  rendered !== undefined && (
+    <section data-part="pub-report" class="mt-12">
+      {rendered.hasMath && <style set:html={katexCss} />}
+      <h2 class:list={['text-muted-foreground', 'ui-heading']}>{HEADING[lang] ?? HEADING['en']}</h2>
+      <div
+        data-part="pub-report-body"
+        class="prose mt-4"
+        lang={reportLang === lang ? undefined : reportLang}
+        set:html={html}
+      />
+    </section>
+  )
+}

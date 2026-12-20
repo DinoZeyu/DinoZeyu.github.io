@@ -17,6 +17,10 @@
 #              the paper's own page in both languages
 #   bibtex     optional; when left out, BibTeX is generated from the fields above
 #   selected   true marks a paper for a "selected only" home list (home.yaml)
+#
+# The longer text under the abstract ("Overview" on the page) is not a field of this
+# file. It is Markdown: content/reports/<key>.en.md and content/reports/<key>.zh.md
+# (README.md, "Write the report of a paper").
 
 # ── 2026 ─────────────────────────────────────────────────────────────────────
 - key: han2026gcl
