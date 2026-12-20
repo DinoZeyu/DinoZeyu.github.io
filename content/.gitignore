@@ -1,0 +1,10 @@
+# Files that stay on this computer only. Git does not record what is listed here, so
+# it is never pushed to GitHub and never published: the site is built on GitHub from
+# the files of the repository.
+#
+# This list sits in content/ and not in the .gitignore of the repository root, because
+# a template upgrade replaces that file (README.md, "Upgrade from the template").
+
+# The owner's own files. The build does not read this folder either, so a local build
+# does not copy them into dist/.
+/private/

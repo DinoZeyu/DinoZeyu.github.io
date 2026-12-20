@@ -32,13 +32,24 @@ const { locales, default: fallbackLang } = siteConfig.i18n
 
 // A report whose file name matches no paper or no language of the site would never be
 // shown, and nobody would notice. Stop the build instead.
+//
+// One case is allowed: a paper that is hidden for a while by commenting out its entry
+// in content/publications.yaml ("# - key: <paper key>"). Its report files may stay
+// where they are; they are shown again when the entry is.
 const keys = new Set((await getProvider().listPublications()).map((entry) => entry.key))
+const source = (await store.read('publications.yaml')) ?? ''
+const hiddenKeys = new Set(
+  [...source.matchAll(/^[ \t]*#+[ \t]*-[ \t]*key:[ \t]*['"]?([A-Za-z0-9-]+)/gm)].map(
+    (match) => match[1],
+  ),
+)
 for (const path of await store.list(DIR)) {
   if (!path.endsWith('.md')) continue
   const [, key, locale] = /^([^/]+)\.([^./]+)\.md$/.exec(path.slice(DIR.length + 1)) ?? []
-  if (key === undefined || !keys.has(key)) {
+  if (key === undefined || !(keys.has(key) || hiddenKeys.has(key))) {
     throw new Error(
-      `content/${path}: no paper in content/publications.yaml has this key. ` +
+      `content/${path}: no paper in content/publications.yaml has this key, ` +
+        'and no commented-out entry has it either. ' +
         'A report file is named <paper key>.<language>.md',
     )
   }

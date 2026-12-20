@@ -19,14 +19,15 @@ modules:
       en: Conference and journal papers, with links to the paper and code where available.
       zh: 会议与期刊论文；如有论文与代码链接，一并列出。
   projects: false
-  # The CV page is built from content/cv.yaml and the publication list.
-  cv: true
+  # The CV page is built from content/cv.yaml and the publication list. With `false`
+  # there is no CV page, no CV entry in the navigation and no CV link on the home page.
+  cv: false
 
 # ── Navigation, in order ─────────────────────────────────────────────────────
 nav:
   - { module: home }
   - { module: publications }
-  - { module: cv }
+  - { module: cv } # left out by itself while modules.cv is false
   - { page: winnie, label: { en: Miscellanea, zh: 杂记 } }
 
 # ── Header: a plain navigation row; the name is already on the home page ─────
@@ -42,4 +43,3 @@ i18n:
 # ── Addresses of the previous site → their new homes ─────────────────────────
 redirects:
   /winnie.html: /winnie
-  /data/Zeyu_Han_CV.pdf: /assets/Zeyu_Han_CV.pdf

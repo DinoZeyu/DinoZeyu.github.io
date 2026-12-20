@@ -65,259 +65,264 @@
       doi = {10.1109/cyber-ai70573.2026.11755220}
     }
 
-- key: han2026catnet
-  title: 'CAT-Net: Image-to-Text for Medical Reports Using Adaptive Co-Attention and Triple-LSTM Module'
-  authors: [Zeyu Han, Cheng Huang, Weizheng Xie, Karanjit Kooner, Tsengdar Lee, Jui-Kai Wang, Ning Zhang, Jia Zhang]
-  year: 2026
-  venue: 48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), accepted
-  type: conference
-  selected: true
-  award: 'Equal contribution: Zeyu Han and Cheng Huang'
-  arxiv: '2503.18297'
-  # Both pictures are a schematic drawn for this site from the abstract, not a figure of
-  # the paper (source: figures/cat-net.svg). Replace them when the paper's figure is at hand.
-  thumbnail: assets/publications/cat-net.png
-  figure: assets/publications/figures/cat-net.png
-  figureCaption: { en: 'Schematic overview of CAT-Net', zh: 'CAT-Net 结构示意图' }
-  abstract: >-
-    Medical report generation requires specialized expertise that general large models
-    often fail to accurately capture. Moreover, the inherent repetition and similarity in
-    medical data make it difficult for models to extract meaningful features, resulting in
-    a tendency to overfit. So in this paper, we propose a multimodal model, Co-Attention
-    Triple-LSTM Network (CA-TriNet), a deep learning model that combines transformer
-    architectures with a Multi-LSTM network. Its Co-Attention module synergistically links
-    a vision transformer with a text transformer to better differentiate medical images
-    with similarities, augmented by an adaptive weight operator to catch and amplify image
-    labels with minor similarities. Furthermore, its Triple-LSTM module refines generated
-    sentences using targeted image objects. Extensive evaluations over three public
-    datasets have demonstrated that CA-TriNet outperforms state-of-the-art models in terms
-    of comprehensive ability, even pre-trained large language models on some metrics.
-  bibtex: |
-    @inproceedings{han2026catnet,
-      author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
-      title = {CAT-Net: Image-to-Text for Medical Reports Using Adaptive Co-Attention and Triple-LSTM Module},
-      booktitle = {48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
-      year = {2026},
-      note = {Accepted},
-      eprint = {2503.18297},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.CV},
-      url = {https://arxiv.org/abs/2503.18297}
-    }
+# ── Not shown ────────────────────────────────────────────────────────────────
+# An entry with "# " in front of every line is not listed anywhere on the site and
+# has no page. To show it, remove the "# " in front of every line of the entry (in
+# VS Code: select the entry and press Cmd+/).
 
-- key: han2026glaboost
-  title: 'GlaBoost: A Multimodal Structured Framework for Glaucoma Risk Stratification'
-  authors: [Zeyu Han, Cheng Huang, Weizheng Xie, Karanjit Kooner, Tsengdar Lee, Jui-Kai Wang, Ning Zhang, Jia Zhang]
-  year: 2026
-  venue: 48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), accepted
-  type: conference
-  selected: true
-  award: 'Equal contribution: Zeyu Han and Cheng Huang'
-  arxiv: '2508.03750'
-  thumbnail: assets/publications/glaboost.png
-  figure: assets/publications/figures/glaboost.png
-  figureCaption: 'Fig. 1: The Architecture of GlaBoost'
-  abstract: >-
-    Early and accurate glaucoma detection is critical to prevent irreversible vision loss,
-    yet existing AI methods often rely on unimodal inputs and lack interpretability. We
-    present GlaBoost, a multimodal gradient boosting framework that unifies three
-    complementary signals for glaucoma risk prediction: fundus image embeddings from a
-    pretrained convolutional encoder, free-text neuroretinal rim assessments encoded by a
-    transformer-based language model, and structured ophthalmic biomarkers. These
-    modalities are fused into a single representation and classified by an enhanced
-    XGBoost model. On two real-world annotated datasets, GlaBoost consistently outperforms
-    unimodal and generic multimodal baselines. Feature importance analysis highlights the
-    cup-to-disc ratio, rim thinning, and the ISNT rule as the dominant predictors,
-    yielding clinically consistent and interpretable decisions. GlaBoost offers a
-    transparent and scalable foundation for multimodal decision support in ophthalmology.
-  bibtex: |
-    @inproceedings{han2026glaboost,
-      author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
-      title = {GlaBoost: A Multimodal Structured Framework for Glaucoma Risk Stratification},
-      booktitle = {48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
-      year = {2026},
-      note = {Accepted},
-      eprint = {2508.03750},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.LG},
-      url = {https://arxiv.org/abs/2508.03750}
-    }
+# - key: han2026catnet
+#   title: 'CAT-Net: Image-to-Text for Medical Reports Using Adaptive Co-Attention and Triple-LSTM Module'
+#   authors: [Zeyu Han, Cheng Huang, Weizheng Xie, Karanjit Kooner, Tsengdar Lee, Jui-Kai Wang, Ning Zhang, Jia Zhang]
+#   year: 2026
+#   venue: 48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), accepted
+#   type: conference
+#   selected: true
+#   award: 'Equal contribution: Zeyu Han and Cheng Huang'
+#   arxiv: '2503.18297'
+#   # Both pictures are a schematic drawn for this site from the abstract, not a figure of
+#   # the paper (source: figures/cat-net.svg). Replace them when the paper's figure is at hand.
+#   thumbnail: assets/publications/cat-net.png
+#   figure: assets/publications/figures/cat-net.png
+#   figureCaption: { en: 'Schematic overview of CAT-Net', zh: 'CAT-Net 结构示意图' }
+#   abstract: >-
+#     Medical report generation requires specialized expertise that general large models
+#     often fail to accurately capture. Moreover, the inherent repetition and similarity in
+#     medical data make it difficult for models to extract meaningful features, resulting in
+#     a tendency to overfit. So in this paper, we propose a multimodal model, Co-Attention
+#     Triple-LSTM Network (CA-TriNet), a deep learning model that combines transformer
+#     architectures with a Multi-LSTM network. Its Co-Attention module synergistically links
+#     a vision transformer with a text transformer to better differentiate medical images
+#     with similarities, augmented by an adaptive weight operator to catch and amplify image
+#     labels with minor similarities. Furthermore, its Triple-LSTM module refines generated
+#     sentences using targeted image objects. Extensive evaluations over three public
+#     datasets have demonstrated that CA-TriNet outperforms state-of-the-art models in terms
+#     of comprehensive ability, even pre-trained large language models on some metrics.
+#   bibtex: |
+#     @inproceedings{han2026catnet,
+#       author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
+#       title = {CAT-Net: Image-to-Text for Medical Reports Using Adaptive Co-Attention and Triple-LSTM Module},
+#       booktitle = {48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+#       year = {2026},
+#       note = {Accepted},
+#       eprint = {2503.18297},
+#       archivePrefix = {arXiv},
+#       primaryClass = {cs.CV},
+#       url = {https://arxiv.org/abs/2503.18297}
+#     }
 
-- key: qiu2026neicap
-  title: 'Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification'
-  authors: [Jingxi Qiu, Zeyu Han, Cheng Huang]
-  year: 2026
-  venue: 'Findings of the Association for Computational Linguistics: EMNLP'
-  type: conference
-  doi: 10.18653/2026.findings-emnlp.796
-  arxiv: '2605.26663'
-  thumbnail: assets/publications/nei-cap.png
-  figure: assets/publications/figures/nei-cap.png
-  figureCaption: 'Figure 1: Conceptual illustration of NEI construction artifacts.'
-  abstract: >-
-    Evidence absence is not evidence insufficiency, but fact verification benchmarks can
-    make them observationally similar. The Not Enough Information (NEI) label is often
-    operationalized through constructed evidence conditions, and that choice silently
-    determines what a verifier learns. We introduce NEI-CAP, a construction-aware
-    diagnostic protocol for insufficient-evidence evaluation. Each NEI example carries the
-    construction family that produced it; NEI-CAP audits shortcut cues, validates hard
-    cases through human adjudication, and tests whether competence transfers across
-    constructions. We instantiate the protocol on SciFact, with FEVER and HoVer as bounded
-    external controls. Across these settings, NEI competence does not transfer reliably:
-    encoder verifiers and an instruction-tuned decoder trained on shortcut-prone
-    constructions fail to recognize semantically related insufficient evidence, and
-    mixed-construction training narrows but does not close the gap. Fixed-claim
-    diagnostics further show that the evidence condition shifts confidence in the
-    reference Support/Refute label, not only NEI recall, so an aggregate NEI score can
-    hide which problem a model has actually solved. We therefore recommend reporting the
-    construction family alongside the score, and distill the results into a checklist for
-    benchmarks that carry an insufficient-evidence label.
-  bibtex: |
-    @inproceedings{qiu2026neicap,
-      author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
-      title = {Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification},
-      booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-      pages = {16862--16885},
-      year = {2026},
-      address = {Budapest, Hungary},
-      publisher = {Association for Computational Linguistics},
-      doi = {10.18653/2026.findings-emnlp.796},
-      eprint = {2605.26663},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.CL}
-    }
+# - key: han2026glaboost
+#   title: 'GlaBoost: A Multimodal Structured Framework for Glaucoma Risk Stratification'
+#   authors: [Zeyu Han, Cheng Huang, Weizheng Xie, Karanjit Kooner, Tsengdar Lee, Jui-Kai Wang, Ning Zhang, Jia Zhang]
+#   year: 2026
+#   venue: 48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), accepted
+#   type: conference
+#   selected: true
+#   award: 'Equal contribution: Zeyu Han and Cheng Huang'
+#   arxiv: '2508.03750'
+#   thumbnail: assets/publications/glaboost.png
+#   figure: assets/publications/figures/glaboost.png
+#   figureCaption: 'Fig. 1: The Architecture of GlaBoost'
+#   abstract: >-
+#     Early and accurate glaucoma detection is critical to prevent irreversible vision loss,
+#     yet existing AI methods often rely on unimodal inputs and lack interpretability. We
+#     present GlaBoost, a multimodal gradient boosting framework that unifies three
+#     complementary signals for glaucoma risk prediction: fundus image embeddings from a
+#     pretrained convolutional encoder, free-text neuroretinal rim assessments encoded by a
+#     transformer-based language model, and structured ophthalmic biomarkers. These
+#     modalities are fused into a single representation and classified by an enhanced
+#     XGBoost model. On two real-world annotated datasets, GlaBoost consistently outperforms
+#     unimodal and generic multimodal baselines. Feature importance analysis highlights the
+#     cup-to-disc ratio, rim thinning, and the ISNT rule as the dominant predictors,
+#     yielding clinically consistent and interpretable decisions. GlaBoost offers a
+#     transparent and scalable foundation for multimodal decision support in ophthalmology.
+#   bibtex: |
+#     @inproceedings{han2026glaboost,
+#       author = {Han, Zeyu and Huang, Cheng and Xie, Weizheng and Kooner, Karanjit and Lee, Tsengdar and Wang, Jui-Kai and Zhang, Ning and Zhang, Jia},
+#       title = {GlaBoost: A Multimodal Structured Framework for Glaucoma Risk Stratification},
+#       booktitle = {48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)},
+#       year = {2026},
+#       note = {Accepted},
+#       eprint = {2508.03750},
+#       archivePrefix = {arXiv},
+#       primaryClass = {cs.LG},
+#       url = {https://arxiv.org/abs/2508.03750}
+#     }
 
-- key: qiu2026surerag
-  title: 'SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation'
-  authors: [Jingxi Qiu, Zeyu Han, Cheng Huang]
-  year: 2026
-  venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
-  type: conference
-  doi: 10.1109/prai70962.2026.11809116
-  arxiv: '2605.03534'
-  code: https://github.com/mouwumou/SURE-RAG
-  thumbnail: assets/publications/sure-rag.png
-  figure: assets/publications/figures/sure-rag.png
-  figureCaption: 'Fig. 2. The SURE-RAG pipeline.'
-  abstract: >-
-    Retrieval-augmented generation (RAG) grounds answers in retrieved passages, yet
-    relevance does not guarantee sufficiency: a topical passage may still fail to justify
-    the answer. We study evidence sufficiency verification for selective RAG answering, in
-    which a verifier receives a question, a candidate answer, and retrieved evidence and
-    decides whether the evidence supports, refutes, or is insufficient for the answer,
-    answering only when support is established. We present SURE-RAG, an aggregation
-    protocol that treats evidence sufficiency as a set-level property: missing hops and
-    unresolved conflicts cannot be detected by scoring passages independently. A shared
-    claim-evidence verifier produces a local relation distribution for each (claim,
-    passage) pair, which SURE-RAG aggregates into four interpretable answer-level feature
-    blocks (coverage, relation strength, uncertainty, and retrieval), producing a
-    three-way decision and an auditable selective score. We evaluate on HotpotQA-RAG v3, a
-    controlled multi-hop benchmark, under an artifact-aware protocol (shortcut baselines,
-    counterfactual swaps, no-oracle checks, and GPT-4o audits). Calibrated SURE-RAG
-    attains 0.9075 Macro-F1 (raw 0.8951 ± 0.0069), well above DeBERTa mean-pooling
-    (0.6516) and a GPT-4o judge (0.7284), and on par with a strong concat cross-encoder
-    (0.8888 ± 0.0109) while remaining fully auditable. At 30% coverage, risk falls from
-    0.2588 to 0.1642, a 37% relative reduction. As a boundary-mapping experiment, we
-    contrast SURE-RAG with GPT-4o on HaluBench unsafe detection: the ranking reverses
-    (0.3343 vs. 0.7389 unsafe-F1), indicating that controlled sufficiency verification and
-    natural hallucination detection are distinct problems.
-  bibtex: |
-    @inproceedings{qiu2026surerag,
-      author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
-      title = {SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation},
-      booktitle = {2026 IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)},
-      pages = {24--31},
-      year = {2026},
-      publisher = {IEEE},
-      doi = {10.1109/prai70962.2026.11809116},
-      eprint = {2605.03534},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.CL}
-    }
+# - key: qiu2026neicap
+#   title: 'Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification'
+#   authors: [Jingxi Qiu, Zeyu Han, Cheng Huang]
+#   year: 2026
+#   venue: 'Findings of the Association for Computational Linguistics: EMNLP'
+#   type: conference
+#   doi: 10.18653/2026.findings-emnlp.796
+#   arxiv: '2605.26663'
+#   thumbnail: assets/publications/nei-cap.png
+#   figure: assets/publications/figures/nei-cap.png
+#   figureCaption: 'Figure 1: Conceptual illustration of NEI construction artifacts.'
+#   abstract: >-
+#     Evidence absence is not evidence insufficiency, but fact verification benchmarks can
+#     make them observationally similar. The Not Enough Information (NEI) label is often
+#     operationalized through constructed evidence conditions, and that choice silently
+#     determines what a verifier learns. We introduce NEI-CAP, a construction-aware
+#     diagnostic protocol for insufficient-evidence evaluation. Each NEI example carries the
+#     construction family that produced it; NEI-CAP audits shortcut cues, validates hard
+#     cases through human adjudication, and tests whether competence transfers across
+#     constructions. We instantiate the protocol on SciFact, with FEVER and HoVer as bounded
+#     external controls. Across these settings, NEI competence does not transfer reliably:
+#     encoder verifiers and an instruction-tuned decoder trained on shortcut-prone
+#     constructions fail to recognize semantically related insufficient evidence, and
+#     mixed-construction training narrows but does not close the gap. Fixed-claim
+#     diagnostics further show that the evidence condition shifts confidence in the
+#     reference Support/Refute label, not only NEI recall, so an aggregate NEI score can
+#     hide which problem a model has actually solved. We therefore recommend reporting the
+#     construction family alongside the score, and distill the results into a checklist for
+#     benchmarks that carry an insufficient-evidence label.
+#   bibtex: |
+#     @inproceedings{qiu2026neicap,
+#       author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
+#       title = {Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification},
+#       booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+#       pages = {16862--16885},
+#       year = {2026},
+#       address = {Budapest, Hungary},
+#       publisher = {Association for Computational Linguistics},
+#       doi = {10.18653/2026.findings-emnlp.796},
+#       eprint = {2605.26663},
+#       archivePrefix = {arXiv},
+#       primaryClass = {cs.CL}
+#     }
 
-- key: huang2026biovessel
-  title: 'BioVessel-Net and RetinaMix: Unsupervised Retinal Vessel Segmentation from OCTA Images'
-  authors: [Cheng Huang, Weizheng Xie, Fan Gao, Yutong Liu, Ruoling Wu, Zeyu Han, Jingxi Qiu, Xiangxiang Wang, Zhenglin Yang, Hao Wang, Yongbin Yu]
-  year: 2026
-  venue: Scientific Reports, accepted
-  type: journal
-  arxiv: '2509.23617'
-  code: https://github.com/VikiXie/SatMar8
-  data: https://github.com/VikiXie/SatMar8
-  thumbnail: assets/publications/biovessel.jpg
-  figure: assets/publications/figures/biovessel.jpg
-  figureCaption: 'Figure 5. 3D Imaging of Retinal Vessel from Various Angles'
-  abstract: >-
-    Structural changes in retinal blood vessels are critical biomarkers for the onset and
-    progression of glaucoma and other ocular diseases. However, current vessel
-    segmentation approaches largely rely on supervised learning and extensive manual
-    annotations, which are costly, error-prone, and difficult to obtain in optical
-    coherence tomography angiography. Here we present BioVessel-Net, an unsupervised
-    generative framework that integrates vessel biostatistics with adversarial refinement
-    and a radius-guided segmentation strategy. Unlike pixel-based methods, BioVessel-Net
-    directly models vascular structures with biostatistical coherence, achieving accurate
-    and explainable vessel extraction without labeled data or high-performance computing.
-    To support training and evaluation, we introduce RetinaMix, a new benchmark dataset of
-    2D and 3D OCTA images with high-resolution vessel details from diverse populations.
-    Experimental results demonstrate that BioVessel-Net achieves near-perfect segmentation
-    accuracy across RetinaMix and existing datasets, substantially outperforming
-    state-of-the-art supervised and semi-supervised methods. Together, BioVessel-Net and
-    RetinaMix provide a label-free, computationally efficient, and clinically
-    interpretable solution for retinal vessel analysis, with broad potential for glaucoma
-    monitoring, blood flow modeling, and progression prediction. Code and dataset are
-    available: https://github.com/VikiXie/SatMar8.
-  bibtex: |
-    @article{huang2026biovessel,
-      author = {Huang, Cheng and Xie, Weizheng and Gao, Fan and Liu, Yutong and Wu, Ruoling and Han, Zeyu and Qiu, Jingxi and Wang, Xiangxiang and Yang, Zhenglin and Wang, Hao and Yu, Yongbin},
-      title = {BioVessel-Net and RetinaMix: Unsupervised Retinal Vessel Segmentation from OCTA Images},
-      journal = {Scientific Reports},
-      year = {2026},
-      note = {Accepted},
-      eprint = {2509.23617},
-      archivePrefix = {arXiv},
-      primaryClass = {cs.CV},
-      url = {https://arxiv.org/abs/2509.23617}
-    }
+# - key: qiu2026surerag
+#   title: 'SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation'
+#   authors: [Jingxi Qiu, Zeyu Han, Cheng Huang]
+#   year: 2026
+#   venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
+#   type: conference
+#   doi: 10.1109/prai70962.2026.11809116
+#   arxiv: '2605.03534'
+#   code: https://github.com/mouwumou/SURE-RAG
+#   thumbnail: assets/publications/sure-rag.png
+#   figure: assets/publications/figures/sure-rag.png
+#   figureCaption: 'Fig. 2. The SURE-RAG pipeline.'
+#   abstract: >-
+#     Retrieval-augmented generation (RAG) grounds answers in retrieved passages, yet
+#     relevance does not guarantee sufficiency: a topical passage may still fail to justify
+#     the answer. We study evidence sufficiency verification for selective RAG answering, in
+#     which a verifier receives a question, a candidate answer, and retrieved evidence and
+#     decides whether the evidence supports, refutes, or is insufficient for the answer,
+#     answering only when support is established. We present SURE-RAG, an aggregation
+#     protocol that treats evidence sufficiency as a set-level property: missing hops and
+#     unresolved conflicts cannot be detected by scoring passages independently. A shared
+#     claim-evidence verifier produces a local relation distribution for each (claim,
+#     passage) pair, which SURE-RAG aggregates into four interpretable answer-level feature
+#     blocks (coverage, relation strength, uncertainty, and retrieval), producing a
+#     three-way decision and an auditable selective score. We evaluate on HotpotQA-RAG v3, a
+#     controlled multi-hop benchmark, under an artifact-aware protocol (shortcut baselines,
+#     counterfactual swaps, no-oracle checks, and GPT-4o audits). Calibrated SURE-RAG
+#     attains 0.9075 Macro-F1 (raw 0.8951 ± 0.0069), well above DeBERTa mean-pooling
+#     (0.6516) and a GPT-4o judge (0.7284), and on par with a strong concat cross-encoder
+#     (0.8888 ± 0.0109) while remaining fully auditable. At 30% coverage, risk falls from
+#     0.2588 to 0.1642, a 37% relative reduction. As a boundary-mapping experiment, we
+#     contrast SURE-RAG with GPT-4o on HaluBench unsafe detection: the ranking reverses
+#     (0.3343 vs. 0.7389 unsafe-F1), indicating that controlled sufficiency verification and
+#     natural hallucination detection are distinct problems.
+#   bibtex: |
+#     @inproceedings{qiu2026surerag,
+#       author = {Qiu, Jingxi and Han, Zeyu and Huang, Cheng},
+#       title = {SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation},
+#       booktitle = {2026 IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)},
+#       pages = {24--31},
+#       year = {2026},
+#       publisher = {IEEE},
+#       doi = {10.1109/prai70962.2026.11809116},
+#       eprint = {2605.03534},
+#       archivePrefix = {arXiv},
+#       primaryClass = {cs.CL}
+#     }
 
-- key: liu2026maboost
-  title: 'MaBoost: Hybrid Sequence Representation with Gradient Boosted Trees'
-  authors: [Yadi Liu, Xiaoli Ma, Jize Li, Zeyu Han, Jingxi Qiu, Ye Aung Moe, Yao Ma, Yilan Shen, Cheng Huang]
-  year: 2026
-  venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
-  type: conference
-  doi: 10.1109/prai70962.2026.11809241
-  # Both pictures are a schematic drawn for this site from the abstract, not a figure of
-  # the paper (source: figures/maboost.svg). Replace them when the paper's figure is at hand.
-  thumbnail: assets/publications/maboost.png
-  figure: assets/publications/figures/maboost.png
-  figureCaption: { en: 'Schematic overview of MaBoost', zh: 'MaBoost 结构示意图' }
-  abstract: >-
-    Timely disclosure compliance is essential for maintaining fairness in financial
-    markets, yet detecting delayed trading violations at scale remains a challenging
-    sequential prediction problem. We propose MaBoost, a hybrid architecture designed
-    specifically for delayed trading violation detection by integrating a Mamba-based
-    structured state space encoder with gradient boosted decision trees. The state space
-    module captures long-range temporal dependencies in historical trading sequences,
-    modeling behavioral evolution patterns associated with delayed disclosures. The
-    resulting compact sequence representations are subsequently processed by an XGBoost
-    classifier to learn nonlinear decision boundaries tailored to violation detection. By
-    decoupling temporal representation learning from structured decision optimization,
-    MaBoost effectively models sequential behavioral signals while preserving strong
-    discriminative capability for rule-based compliance tasks. Experimental results
-    demonstrate that MaBoost achieves consistently superior and balanced performance in
-    delayed trading violation detection compared with traditional statistical and deep
-    sequence models, highlighting the effectiveness of hybrid state space-boosting
-    frameworks for regulatory risk identification.
-  bibtex: |
-    @inproceedings{liu2026maboost,
-      author = {Liu, Yadi and Ma, Xiaoli and Li, Jize and Han, Zeyu and Qiu, Jingxi and Moe, Ye Aung and Ma, Yao and Shen, Yilan and Huang, Cheng},
-      title = {MaBoost: Hybrid Sequence Representation with Gradient Boosted Trees},
-      booktitle = {2026 IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)},
-      pages = {1219--1224},
-      year = {2026},
-      publisher = {IEEE},
-      doi = {10.1109/prai70962.2026.11809241}
-    }
+# - key: huang2026biovessel
+#   title: 'BioVessel-Net and RetinaMix: Unsupervised Retinal Vessel Segmentation from OCTA Images'
+#   authors: [Cheng Huang, Weizheng Xie, Fan Gao, Yutong Liu, Ruoling Wu, Zeyu Han, Jingxi Qiu, Xiangxiang Wang, Zhenglin Yang, Hao Wang, Yongbin Yu]
+#   year: 2026
+#   venue: Scientific Reports, accepted
+#   type: journal
+#   arxiv: '2509.23617'
+#   code: https://github.com/VikiXie/SatMar8
+#   data: https://github.com/VikiXie/SatMar8
+#   thumbnail: assets/publications/biovessel.jpg
+#   figure: assets/publications/figures/biovessel.jpg
+#   figureCaption: 'Figure 5. 3D Imaging of Retinal Vessel from Various Angles'
+#   abstract: >-
+#     Structural changes in retinal blood vessels are critical biomarkers for the onset and
+#     progression of glaucoma and other ocular diseases. However, current vessel
+#     segmentation approaches largely rely on supervised learning and extensive manual
+#     annotations, which are costly, error-prone, and difficult to obtain in optical
+#     coherence tomography angiography. Here we present BioVessel-Net, an unsupervised
+#     generative framework that integrates vessel biostatistics with adversarial refinement
+#     and a radius-guided segmentation strategy. Unlike pixel-based methods, BioVessel-Net
+#     directly models vascular structures with biostatistical coherence, achieving accurate
+#     and explainable vessel extraction without labeled data or high-performance computing.
+#     To support training and evaluation, we introduce RetinaMix, a new benchmark dataset of
+#     2D and 3D OCTA images with high-resolution vessel details from diverse populations.
+#     Experimental results demonstrate that BioVessel-Net achieves near-perfect segmentation
+#     accuracy across RetinaMix and existing datasets, substantially outperforming
+#     state-of-the-art supervised and semi-supervised methods. Together, BioVessel-Net and
+#     RetinaMix provide a label-free, computationally efficient, and clinically
+#     interpretable solution for retinal vessel analysis, with broad potential for glaucoma
+#     monitoring, blood flow modeling, and progression prediction. Code and dataset are
+#     available: https://github.com/VikiXie/SatMar8.
+#   bibtex: |
+#     @article{huang2026biovessel,
+#       author = {Huang, Cheng and Xie, Weizheng and Gao, Fan and Liu, Yutong and Wu, Ruoling and Han, Zeyu and Qiu, Jingxi and Wang, Xiangxiang and Yang, Zhenglin and Wang, Hao and Yu, Yongbin},
+#       title = {BioVessel-Net and RetinaMix: Unsupervised Retinal Vessel Segmentation from OCTA Images},
+#       journal = {Scientific Reports},
+#       year = {2026},
+#       note = {Accepted},
+#       eprint = {2509.23617},
+#       archivePrefix = {arXiv},
+#       primaryClass = {cs.CV},
+#       url = {https://arxiv.org/abs/2509.23617}
+#     }
+
+# - key: liu2026maboost
+#   title: 'MaBoost: Hybrid Sequence Representation with Gradient Boosted Trees'
+#   authors: [Yadi Liu, Xiaoli Ma, Jize Li, Zeyu Han, Jingxi Qiu, Ye Aung Moe, Yao Ma, Yilan Shen, Cheng Huang]
+#   year: 2026
+#   venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
+#   type: conference
+#   doi: 10.1109/prai70962.2026.11809241
+#   # Both pictures are a schematic drawn for this site from the abstract, not a figure of
+#   # the paper (source: figures/maboost.svg). Replace them when the paper's figure is at hand.
+#   thumbnail: assets/publications/maboost.png
+#   figure: assets/publications/figures/maboost.png
+#   figureCaption: { en: 'Schematic overview of MaBoost', zh: 'MaBoost 结构示意图' }
+#   abstract: >-
+#     Timely disclosure compliance is essential for maintaining fairness in financial
+#     markets, yet detecting delayed trading violations at scale remains a challenging
+#     sequential prediction problem. We propose MaBoost, a hybrid architecture designed
+#     specifically for delayed trading violation detection by integrating a Mamba-based
+#     structured state space encoder with gradient boosted decision trees. The state space
+#     module captures long-range temporal dependencies in historical trading sequences,
+#     modeling behavioral evolution patterns associated with delayed disclosures. The
+#     resulting compact sequence representations are subsequently processed by an XGBoost
+#     classifier to learn nonlinear decision boundaries tailored to violation detection. By
+#     decoupling temporal representation learning from structured decision optimization,
+#     MaBoost effectively models sequential behavioral signals while preserving strong
+#     discriminative capability for rule-based compliance tasks. Experimental results
+#     demonstrate that MaBoost achieves consistently superior and balanced performance in
+#     delayed trading violation detection compared with traditional statistical and deep
+#     sequence models, highlighting the effectiveness of hybrid state space-boosting
+#     frameworks for regulatory risk identification.
+#   bibtex: |
+#     @inproceedings{liu2026maboost,
+#       author = {Liu, Yadi and Ma, Xiaoli and Li, Jize and Han, Zeyu and Qiu, Jingxi and Moe, Ye Aung and Ma, Yao and Shen, Yilan and Huang, Cheng},
+#       title = {MaBoost: Hybrid Sequence Representation with Gradient Boosted Trees},
+#       booktitle = {2026 IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)},
+#       pages = {1219--1224},
+#       year = {2026},
+#       publisher = {IEEE},
+#       doi = {10.1109/prai70962.2026.11809241}
+#     }
 
 # ── 2025 ─────────────────────────────────────────────────────────────────────
 - key: han2025synthetic

@@ -102,7 +102,7 @@ A push to `master` runs `.github/workflows/deploy-pages.yml`, which builds the s
 
 That workflow differs from the template's in one place: its trigger lists `master` next to `main`, because `master` is the default branch here.
 
-Two addresses of the previous site keep working through `redirects` in `site.yaml`: `/winnie.html` and `/data/Zeyu_Han_CV.pdf`.
+One address of the previous site keeps working through `redirects` in `site.yaml`: `/winnie.html`.
 
 ## Upgrade from the template
 

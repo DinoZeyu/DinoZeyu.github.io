@@ -8,8 +8,9 @@ sections:
   - type: bio-header
   # Dated one-liners from content/news.yaml, newest first; `count` is how many are
   # shown (there is no page with the older ones). Format: README.md.
-  - type: news
-    count: 5
+  # The block is off while its two lines are commented out.
+  # - type: news
+  #   count: 5
   # Every entry of content/publications.yaml, under a heading for each year (drawn by
   # extensions/widgets/publication-list.astro). With `selectedOnly: true` only the
   # entries marked `selected: true` are listed and the rest stay on /publications.
