@@ -11,6 +11,12 @@
 # The items on the NEI paper and on SURE-RAG carry the same dates as on jingxiqiu.com,
 # the site of their first author.
 
+# The day the DOI of the paper was registered.
+- date: 2026-11-03
+  text:
+    en: '[Gold-Guided Critical Learning: A Trustworthy Optimization Framework via Decoupled Reliability Evaluation](/publications/han2026gcl) was published in the [proceedings of Cyber-AI 2026](https://doi.org/10.1109/cyber-ai70573.2026.11755220)!'
+    zh: '[Gold-Guided Critical Learning: A Trustworthy Optimization Framework via Decoupled Reliability Evaluation](/publications/han2026gcl) 已在 [Cyber-AI 2026 论文集](https://doi.org/10.1109/cyber-ai70573.2026.11755220)中正式发表。'
+
 - date: 2026-08-21
   text:
     en: '[Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification](/publications/qiu2026neicap) was accepted to Findings of EMNLP 2026!'
