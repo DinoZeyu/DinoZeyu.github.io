@@ -328,9 +328,11 @@
   selected: true
   doi: 10.5755/j01.itc.54.1.39713
   pdf: https://itc.ktu.lt/index.php/ITC/article/download/39713/16892
+  # Both pictures are a flowchart drawn for this site from the paper's text (Sections 3
+  # to 5), not a figure of the paper (source: figures/synthetic-math.svg).
   thumbnail: assets/publications/synthetic-math.png
-  figure: assets/publications/figures/synthetic-math.jpg
-  figureCaption: 'Figure 9. Performance of GPT-3.5-Turbo and its fine-tuned models across various datasets and benchmarks'
+  figure: assets/publications/figures/synthetic-math.png
+  figureCaption: { en: 'Schematic overview of the workflow', zh: '研究流程示意图' }
   abstract: >-
     Current large language models (LLMs) training involves extensive training data and
     computing resources to handle multiple natural language processing (NLP) tasks. This
