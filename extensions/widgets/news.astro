@@ -1,0 +1,104 @@
+---
+// The News section of the home page. Site-local: it takes the place of the template's
+// widget of the same name (src/core/components/home/NewsList.astro); the template finds
+// it by its file name, so nothing in src/ refers to it.
+//
+// The template turns a whole line of news into one link. Here the link is written inside
+// the text of a line in content/news.yaml, the Markdown way, so that only the title of
+// the paper is a link and the rest of the sentence is plain text:
+//   text: '[Title of the paper](/publications/<key>) was accepted to …!'
+// An address that starts with "/" is a page of this site and follows the language of the
+// page the news is on: the Chinese home page leads to /zh/publications/<key>. A file
+// under content/assets is written assets/<file>, as elsewhere in content/. An http(s)
+// address opens in a new tab. A line with no link in its text and with `href` is one
+// link as a whole, as in the template, and `href` follows the same rules.
+//
+// On a phone the date stands above its line instead of beside it, which leaves the long
+// paper titles the full width of the screen.
+import PlainSection from '../../src/core/components/home/PlainSection.astro'
+import siteConfig from '../../src/core/config/current'
+import { langPrefix } from '../../src/core/config/nav'
+import type { NewsItem } from '../../src/core/content'
+import { contentHref } from '../../src/core/content/asset-url'
+import { formatDate } from '../../src/core/i18n'
+import { resolveLocalized } from '../../src/core/schema'
+
+interface Props {
+  lang: string
+  title: string
+  items: NewsItem[]
+}
+
+interface Part {
+  text: string
+  href?: string
+  newTab?: boolean
+}
+
+const { lang, title, items } = Astro.props
+const prefix = langPrefix(siteConfig, lang)
+/** [words](address): the words hold no "]", the address no space; it may hold "(…)". */
+const LINK = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
+
+function linkTo(address: string): Pick<Part, 'href' | 'newTab'> {
+  if (/^https?:\/\//.test(address)) return { href: address, newTab: true }
+  // A page of this site, in the language of this page. Files have one address for
+  // every language, so /assets/… is left to contentHref with everything else.
+  const isPage =
+    address.startsWith('/') && !address.startsWith('//') && !address.startsWith('/assets/')
+  return { href: isPage ? `${prefix}${address}` : contentHref(address) }
+}
+
+/** One line of news as a run of plain texts and links. */
+function partsOf(item: NewsItem): Part[] {
+  const text = resolveLocalized(item.text, lang, siteConfig.i18n.default) ?? ''
+  const parts: Part[] = []
+  let end = 0
+  for (const match of text.matchAll(LINK)) {
+    const [whole, words = '', address = ''] = match
+    if (match.index > end) parts.push({ text: text.slice(end, match.index) })
+    parts.push({ text: words, ...linkTo(address) })
+    end = match.index + whole.length
+  }
+  if (parts.length === 0) {
+    return [item.href === undefined ? { text } : { text, ...linkTo(item.href) }]
+  }
+  if (end < text.length) parts.push({ text: text.slice(end) })
+  return parts
+}
+---
+
+<PlainSection part="news" title={title}>
+  <ul data-part="news-list" class="space-y-3 sm:space-y-2">
+    {
+      items.map((item) => (
+        <li
+          data-part="news-item"
+          class="flex flex-col font-serif text-[15px] leading-relaxed sm:flex-row sm:gap-4"
+        >
+          <time
+            datetime={item.date.toISOString()}
+            class="shrink-0 text-muted-foreground tabular-nums sm:basis-36"
+          >
+            {formatDate(item.date, lang)}
+          </time>
+          <span>
+            {partsOf(item).map((part) =>
+              part.href === undefined ? (
+                part.text
+              ) : (
+                <a
+                  href={part.href}
+                  class="text-primary hover:underline"
+                  {...(part.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {part.text}
+                </a>
+              ),
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</PlainSection>

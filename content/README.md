@@ -12,7 +12,7 @@
 | `reports/` | 论文详情页摘要下面的“论文解读”：每篇论文、每种语言一个 Markdown 文件，文件名 `<论文 key>.<语言>.md`（如 `han2026gcl.zh.md`）。本站自加，不属于模板的内容约定，写法见根目录 `README.md` 的 “Write the report of a paper” | 你手编 |
 | `projects.yaml` | 项目列表 | 你手编 |
 | `cv.yaml` | CV（JSON Resume 格式 + 双语/教学等扩展） | 你手编 |
-| `news.yaml` | 首页"近况"条目（可选） | 你手编 |
+| `news.yaml` | 首页"近况"条目（可选）：日期加一句话，链接以 `[文字](地址)` 写在句子里，写法见根目录 `README.md` 的 “Add a news item” | 你手编 |
 | `assets/` | 图片等静态资源，站内以 `assets/…` 引用 | 你手编；同步也会把 Notion 图片物化进来 |
 | `manifest.json` | 同步产物（内容清单），server 模式的更新信号 | 同步管线独占 |
 

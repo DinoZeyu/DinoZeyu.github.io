@@ -1,0 +1,32 @@
+# News on the home page: dated one-liners. The page puts the newest first, whatever
+# the order here, and shows the latest five (`count` in content/home.yaml).
+#
+#   date  the day, as YYYY-MM-DD
+#   text  one line, or one per language: { en: …, zh: … }. A link is written inside
+#         the text as [words](address). An address that starts with "/" is a page of
+#         this site and follows the language of the page; any other address opens in
+#         a new tab. Put the text in single quotes: it holds a colon.
+#   href  optional, rarely needed: turns a line with no link in its text into one link.
+#
+# The items on the NEI paper and on SURE-RAG carry the same dates as on jingxiqiu.com,
+# the site of their first author.
+
+- date: 2026-08-21
+  text:
+    en: '[Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification](/publications/qiu2026neicap) was accepted to Findings of EMNLP 2026!'
+    zh: '[Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification](/publications/qiu2026neicap) 被 Findings of EMNLP 2026 接收。'
+
+- date: 2026-06-11
+  text:
+    en: '[SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation](/publications/qiu2026surerag) was accepted to IEEE PRAI 2026!'
+    zh: '[SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation](/publications/qiu2026surerag) 被 IEEE PRAI 2026 接收。'
+
+- date: 2026-05-26
+  text:
+    en: '[Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification](/publications/qiu2026neicap) was released on [arXiv](https://arxiv.org/abs/2605.26663)!'
+    zh: '[Evidence Absence Is Not Evidence Insufficiency: Diagnosing NEI Construction Artifacts in Fact Verification](/publications/qiu2026neicap) 已上线 [arXiv](https://arxiv.org/abs/2605.26663)。'
+
+- date: 2026-05-05
+  text:
+    en: '[SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation](/publications/qiu2026surerag) was released on [arXiv](https://arxiv.org/abs/2605.03534)!'
+    zh: '[SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented Generation](/publications/qiu2026surerag) 已上线 [arXiv](https://arxiv.org/abs/2605.03534)。'

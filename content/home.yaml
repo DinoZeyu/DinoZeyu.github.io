@@ -6,8 +6,8 @@
 sections:
   # Name, photo, bio and quick links, from content/profile.yaml.
   - type: bio-header
-  # Dated one-liners from content/news.yaml. That file does not exist yet, so
-  # nothing is shown here; create it to get a News section (format: README.md).
+  # Dated one-liners from content/news.yaml, newest first; `count` is how many are
+  # shown (there is no page with the older ones). Format: README.md.
   - type: news
     count: 5
   # Every entry of content/publications.yaml. With `selectedOnly: true` only the

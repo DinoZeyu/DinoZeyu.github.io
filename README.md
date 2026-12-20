@@ -15,7 +15,9 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | Blocks on the home page | `content/home.yaml` |
 | The Miscellanea page | `content/pages/winnie.en.md` and `content/pages/winnie.zh.md` |
 | Images and other files | `content/assets/`, published under `/assets/…` |
+| News on the home page | `content/news.yaml` |
 | How the figure and the report on a paper's page are drawn | `extensions/components/PublicationFigure.astro` and `PublicationReport.astro` |
+| How the News section is drawn | `extensions/widgets/news.astro` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
@@ -67,13 +69,19 @@ content/reports/han2027example.zh.md
 
 ### Add a news item
 
-Create `content/news.yaml`. The home page then shows a News section above the publications:
+Add an entry to `content/news.yaml`. The home page shows the News section above the publications, newest first, and only the latest five (`count` in `content/home.yaml`); there is no page with the older ones.
 
 ```yaml
-- date: 2027-01-15
-  text: { en: One line of news., zh: 一句话近况。 }
-  href: /publications/han2027example # optional
+- date: 2027-01-15 # the day, as YYYY-MM-DD
+  text:
+    en: '[Paper title](/publications/han2027example) was accepted to Some Conference 2027!'
+    zh: '[Paper title](/publications/han2027example) 被 Some Conference 2027 接收。'
 ```
+
+- A link is written inside the text as `[words](address)`, so that only the paper's title is a link. An address that starts with `/` is a page of this site and follows the language of the page: on the Chinese home page the link above leads to `/zh/publications/han2027example`. Any other address, such as `https://arxiv.org/abs/…`, opens in a new tab.
+- Put the text in single quotes: a title usually holds a colon, which YAML would otherwise read as the start of a field.
+- The wording follows the lab's other sites: `… was accepted to <venue> <year>!` / `… 被 <venue> <year> 接收。` and `… was released on arXiv!` / `… 已上线 arXiv。`
+- The section is drawn by `extensions/widgets/news.astro`, which takes the place of the template's news widget. Without that file the template draws the section itself and prints `[words](address)` as plain text.
 
 ## Preview locally
 
