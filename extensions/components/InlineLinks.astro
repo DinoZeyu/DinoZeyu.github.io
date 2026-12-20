@@ -1,0 +1,73 @@
+---
+// A run of text in which a link is written the Markdown way: [words](address). Only the
+// words become a link; the rest stays plain text. Nothing else of Markdown is read.
+// Site-local, used by the widgets in extensions/widgets/ for the bio and the news.
+//
+// An address that starts with "/" is a page of this site and follows the language of
+// the page it is on: on a Chinese page /publications/<key> leads to
+// /zh/publications/<key>. A file under content/assets is written assets/<file>, as
+// elsewhere in content/. An http(s) address opens in a new tab.
+//
+// `href` is for a text with no link of its own: the whole text becomes one link to it,
+// under the same rules.
+import siteConfig from '../../src/core/config/current'
+import { langPrefix } from '../../src/core/config/nav'
+import { contentHref } from '../../src/core/content/asset-url'
+
+interface Props {
+  text: string
+  lang: string
+  href?: string | undefined
+}
+
+interface Part {
+  text: string
+  href?: string
+  newTab?: boolean
+}
+
+const { text, lang, href } = Astro.props
+const prefix = langPrefix(siteConfig, lang)
+/** [words](address): the words hold no "]", the address no space; it may hold "(…)". */
+const LINK = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
+
+function linkTo(address: string): Pick<Part, 'href' | 'newTab'> {
+  if (/^https?:\/\//.test(address)) return { href: address, newTab: true }
+  // A page of this site, in the language of this page. Files have one address for
+  // every language, so /assets/… is left to contentHref with everything else.
+  const isPage =
+    address.startsWith('/') && !address.startsWith('//') && !address.startsWith('/assets/')
+  return { href: isPage ? `${prefix}${address}` : contentHref(address) }
+}
+
+/** The text as a run of plain texts and links. */
+function partsOf(): Part[] {
+  const parts: Part[] = []
+  let end = 0
+  for (const match of text.matchAll(LINK)) {
+    const [whole, words = '', address = ''] = match
+    if (match.index > end) parts.push({ text: text.slice(end, match.index) })
+    parts.push({ text: words, ...linkTo(address) })
+    end = match.index + whole.length
+  }
+  if (parts.length === 0) return [href === undefined ? { text } : { text, ...linkTo(href) }]
+  if (end < text.length) parts.push({ text: text.slice(end) })
+  return parts
+}
+---
+
+{
+  partsOf().map((part) =>
+    part.href === undefined ? (
+      part.text
+    ) : (
+      <a
+        href={part.href}
+        class="text-primary hover:underline"
+        {...(part.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {part.text}
+      </a>
+    ),
+  )
+}

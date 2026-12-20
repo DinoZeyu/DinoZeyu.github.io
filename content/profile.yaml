@@ -20,27 +20,37 @@ location: { en: 'Dallas, TX', zh: 美国达拉斯 }
 email: zeyuhan@smu.edu
 # Portrait: a path under content/assets (assets/…) or an absolute URL.
 photo: assets/profile.jpg
-# Paragraphs under your name on the home page. Plain text: this template does
-# not render links or Markdown inside the bio.
+# Paragraphs under your name on the home page. Plain text, with one addition of this
+# site: a link is written [words](address), and only the words become a link (drawn by
+# extensions/widgets/bio-header.astro). Keep a link whole on one line. No other
+# Markdown is read.
 bio:
-  # 1. Who I am.
+  # 1. Who I am. The advisors' names lead to their faculty pages at SMU.
   - en: >-
       Hi! 👋 I'm Zeyu Han, a Ph.D. student in Computer Science at Southern Methodist
-      University, advised by Dr. Jia Zhang and co-advised by Dr. Xihao Xie.
+      University, advised by
+      [Dr. Jia Zhang](https://www.smu.edu/lyle/departments/cs/people/faculty/zhang-jia)
+      and co-advised by
+      [Dr. Xihao Xie](https://www.smu.edu/lyle/departments/cs/people/faculty/xie-xihao).
     zh: >-
       你好！👋 我是 Zeyu Han，南卫理公会大学（Southern Methodist University）计算机科学专业的博士生，导师为
-      Jia Zhang 博士，联合导师为 Xihao Xie 博士。
-  # 2. Research: the areas, then recent projects (keep in step with publications.yaml).
+      [Jia Zhang 博士](https://www.smu.edu/lyle/departments/cs/people/faculty/zhang-jia)，联合导师为
+      [Xihao Xie 博士](https://www.smu.edu/lyle/departments/cs/people/faculty/xie-xihao)。
+  # 2. Research: the areas, recent projects (keep in step with publications.yaml), then
+  #    the current work with the advisors (its wording follows Dr. Xie's faculty page).
   - en: >-
       🔬 My research spans machine learning, data science, medical AI, and
       language-model reasoning, with a recent focus on trustworthy learning from
       imperfect data. Recent projects include Gold-Guided Critical Learning (GCL)
       for training under corrupted labels and degraded features, multimodal models
       for glaucoma risk stratification and report generation, and evidence
-      verification for retrieval-augmented generation.
+      verification for retrieval-augmented generation. Together with my advisors,
+      I am also working on advancing the reasoning capability of intelligent
+      systems by integrating insights from biological immunity and cognitive
+      science into computational models.
     zh: >-
       🔬 我的研究涉及机器学习、数据科学、医学人工智能与语言模型推理，近期主要关注如何从不完美的数据中进行可信的学习。近期的工作包括：在标签被污染、特征退化时仍能稳健训练的
-      Gold-Guided Critical Learning（GCL），用于青光眼风险分层与报告生成的多模态模型，以及面向检索增强生成（RAG）的证据验证。
+      Gold-Guided Critical Learning（GCL），用于青光眼风险分层与报告生成的多模态模型，以及面向检索增强生成（RAG）的证据验证。目前，我也在与两位导师合作，把生物免疫与认知科学的思想融入计算模型，以提升智能系统的推理能力。
   # 3. Background: degrees and teaching (details are on the CV page).
   - en: >-
       🎓 Before joining SMU, I received my M.S. in Data Science from Georgetown

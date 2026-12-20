@@ -17,11 +17,28 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | Images and other files | `content/assets/`, published under `/assets/…` |
 | News on the home page | `content/news.yaml` |
 | How the figure and the report on a paper's page are drawn | `extensions/components/PublicationFigure.astro` and `PublicationReport.astro` |
+| How the header of the home page is drawn (links inside the bio) | `extensions/widgets/bio-header.astro` |
 | How the News section is drawn | `extensions/widgets/news.astro` |
 | How the list of papers on the home page is drawn (year headings) | `extensions/widgets/publication-list.astro` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
+
+### Put a link in the bio
+
+A paragraph of `bio` in `content/profile.yaml` is plain text, with one addition: a link is written `[words](address)`, and only the words become a link.
+
+```yaml
+bio:
+  - en: >-
+      I am advised by
+      [Dr. Jia Zhang](https://www.smu.edu/lyle/departments/cs/people/faculty/zhang-jia).
+```
+
+- Keep a link whole on one line. An `https://…` address opens in a new tab; an address that starts with `/` is a page of this site and follows the language of the page.
+- No other Markdown is read: `**bold**` is printed as typed.
+- The links are drawn by `extensions/widgets/bio-header.astro`, which takes the place of the template's header widget. Without that file the template draws the header itself and prints `[words](address)` as plain text. The news items use the same way of writing a link; both go through `extensions/components/InlineLinks.astro`.
+- The description that search engines show for the home page is made from the first paragraph: it keeps the words of a link and drops the address.
 
 ### Add a paper
 

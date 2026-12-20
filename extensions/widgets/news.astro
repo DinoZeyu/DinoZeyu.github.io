@@ -7,21 +7,20 @@
 // the text of a line in content/news.yaml, the Markdown way, so that only the title of
 // the paper is a link and the rest of the sentence is plain text:
 //   text: '[Title of the paper](/publications/<key>) was accepted to …!'
-// An address that starts with "/" is a page of this site and follows the language of the
-// page the news is on: the Chinese home page leads to /zh/publications/<key>. A file
-// under content/assets is written assets/<file>, as elsewhere in content/. An http(s)
-// address opens in a new tab. A line with no link in its text and with `href` is one
-// link as a whole, as in the template, and `href` follows the same rules.
+// The rules of the addresses are those of extensions/components/InlineLinks.astro: an
+// address that starts with "/" is a page of this site and follows the language of the
+// page the news is on, a file under content/assets is written assets/<file>, and an
+// http(s) address opens in a new tab. A line with no link in its text and with `href`
+// is one link as a whole, as in the template, and `href` follows the same rules.
 //
 // On a phone the date stands above its line instead of beside it, which leaves the long
 // paper titles the full width of the screen.
 import PlainSection from '../../src/core/components/home/PlainSection.astro'
 import siteConfig from '../../src/core/config/current'
-import { langPrefix } from '../../src/core/config/nav'
 import type { NewsItem } from '../../src/core/content'
-import { contentHref } from '../../src/core/content/asset-url'
 import { formatDate } from '../../src/core/i18n'
 import { resolveLocalized } from '../../src/core/schema'
+import InlineLinks from '../components/InlineLinks.astro'
 
 interface Props {
   lang: string
@@ -29,43 +28,9 @@ interface Props {
   items: NewsItem[]
 }
 
-interface Part {
-  text: string
-  href?: string
-  newTab?: boolean
-}
-
 const { lang, title, items } = Astro.props
-const prefix = langPrefix(siteConfig, lang)
-/** [words](address): the words hold no "]", the address no space; it may hold "(…)". */
-const LINK = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g
-
-function linkTo(address: string): Pick<Part, 'href' | 'newTab'> {
-  if (/^https?:\/\//.test(address)) return { href: address, newTab: true }
-  // A page of this site, in the language of this page. Files have one address for
-  // every language, so /assets/… is left to contentHref with everything else.
-  const isPage =
-    address.startsWith('/') && !address.startsWith('//') && !address.startsWith('/assets/')
-  return { href: isPage ? `${prefix}${address}` : contentHref(address) }
-}
-
-/** One line of news as a run of plain texts and links. */
-function partsOf(item: NewsItem): Part[] {
-  const text = resolveLocalized(item.text, lang, siteConfig.i18n.default) ?? ''
-  const parts: Part[] = []
-  let end = 0
-  for (const match of text.matchAll(LINK)) {
-    const [whole, words = '', address = ''] = match
-    if (match.index > end) parts.push({ text: text.slice(end, match.index) })
-    parts.push({ text: words, ...linkTo(address) })
-    end = match.index + whole.length
-  }
-  if (parts.length === 0) {
-    return [item.href === undefined ? { text } : { text, ...linkTo(item.href) }]
-  }
-  if (end < text.length) parts.push({ text: text.slice(end) })
-  return parts
-}
+const textOf = (item: NewsItem): string =>
+  resolveLocalized(item.text, lang, siteConfig.i18n.default) ?? ''
 ---
 
 <PlainSection part="news" title={title}>
@@ -83,19 +48,7 @@ function partsOf(item: NewsItem): Part[] {
             {formatDate(item.date, lang)}
           </time>
           <span>
-            {partsOf(item).map((part) =>
-              part.href === undefined ? (
-                part.text
-              ) : (
-                <a
-                  href={part.href}
-                  class="text-primary hover:underline"
-                  {...(part.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  {part.text}
-                </a>
-              ),
-            )}
+            <InlineLinks text={textOf(item)} lang={lang} href={item.href} />
           </span>
         </li>
       ))

@@ -4,7 +4,7 @@
 
 | 文件 / 目录 | 内容 | 谁写 |
 | --- | --- | --- |
-| `profile.yaml` | 你是谁：姓名、职衔、机构、头像、bio、链接（站点各处都从这里取） | 你手编 |
+| `profile.yaml` | 你是谁：姓名、职衔、机构、头像、bio、链接（站点各处都从这里取）。本站的 bio 段落里可以写链接：`[文字](地址)`，写法见根目录 `README.md` 的 “Put a link in the bio” | 你手编 |
 | `posts/` | 博客文章 | **同步管线独占**（Notion → elog → 归一化），不要手改 |
 | `pages/` | 独立页面（about、now…），markdown + front-matter | 你手编 |
 | `home.yaml` | 首页从上到下的排布（块与顺序）；删掉即用内置默认 | 你手编 |
