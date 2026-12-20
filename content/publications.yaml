@@ -10,6 +10,9 @@
 #   award      a short note after the venue (used here for equal contribution)
 #   doi, arxiv ids only; pdf / code / data / slides / poster / video / website: full URLs
 #   thumbnail  picture beside the entry on the home page (assets/…, about 16:10)
+#   figure     picture on the paper's own page (assets/…): the whole figure that the
+#              thumbnail is cut from; figureCaption is the caption printed with it
+#              (only its first sentence when the caption runs long)
 #   abstract   the paper's own abstract, word for word (not a summary); shown on
 #              the paper's own page in both languages
 #   bibtex     optional; when left out, BibTeX is generated from the fields above
@@ -26,6 +29,8 @@
   doi: 10.1109/cyber-ai70573.2026.11755220
   code: https://github.com/DinoZeyu/AI-Critical-Learning
   thumbnail: assets/publications/gcl.png
+  figure: assets/publications/figures/gcl.png
+  figureCaption: 'Walking a Sample Through GCL'
   abstract: >-
     Developing trustworthy AI systems requires learning algorithms that remain reliable
     under imperfect supervision, including corrupted labels, degraded features, and
@@ -101,6 +106,8 @@
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2508.03750'
   thumbnail: assets/publications/glaboost.png
+  figure: assets/publications/figures/glaboost.png
+  figureCaption: 'Fig. 1: The Architecture of GlaBoost'
   abstract: >-
     Early and accurate glaucoma detection is critical to prevent irreversible vision loss,
     yet existing AI methods often rely on unimodal inputs and lack interpretability. We
@@ -136,6 +143,8 @@
   doi: 10.18653/2026.findings-emnlp.796
   arxiv: '2605.26663'
   thumbnail: assets/publications/nei-cap.png
+  figure: assets/publications/figures/nei-cap.png
+  figureCaption: 'Figure 1: Conceptual illustration of NEI construction artifacts.'
   abstract: >-
     Evidence absence is not evidence insufficiency, but fact verification benchmarks can
     make them observationally similar. The Not Enough Information (NEI) label is often
@@ -179,6 +188,8 @@
   arxiv: '2605.03534'
   code: https://github.com/mouwumou/SURE-RAG
   thumbnail: assets/publications/sure-rag.png
+  figure: assets/publications/figures/sure-rag.png
+  figureCaption: 'Fig. 2. The SURE-RAG pipeline.'
   abstract: >-
     Retrieval-augmented generation (RAG) grounds answers in retrieved passages, yet
     relevance does not guarantee sufficiency: a topical passage may still fail to justify
@@ -225,6 +236,8 @@
   code: https://github.com/VikiXie/SatMar8
   data: https://github.com/VikiXie/SatMar8
   thumbnail: assets/publications/biovessel.jpg
+  figure: assets/publications/figures/biovessel.jpg
+  figureCaption: 'Figure 5. 3D Imaging of Retinal Vessel from Various Angles'
   abstract: >-
     Structural changes in retinal blood vessels are critical biomarkers for the onset and
     progression of glaucoma and other ocular diseases. However, current vessel
@@ -304,6 +317,8 @@
   doi: 10.5755/j01.itc.54.1.39713
   pdf: https://itc.ktu.lt/index.php/ITC/article/download/39713/16892
   thumbnail: assets/publications/synthetic-math.png
+  figure: assets/publications/figures/synthetic-math.jpg
+  figureCaption: 'Figure 9. Performance of GPT-3.5-Turbo and its fine-tuned models across various datasets and benchmarks'
   abstract: >-
     Current large language models (LLMs) training involves extensive training data and
     computing resources to handle multiple natural language processing (NLP) tasks. This
@@ -343,6 +358,8 @@
   arxiv: '2510.10037'
   code: https://github.com/CH-YellowOrange/DA-SPL
   thumbnail: assets/publications/glaucoma-report.png
+  figure: assets/publications/figures/glaucoma-report.png
+  figureCaption: 'Fig. 1: The Architecture of DA-SPL'
   abstract: >-
     Generative AI for automated glaucoma diagnostic report generation faces two
     predominant challenges: content redundancy in narrative outputs and inadequate

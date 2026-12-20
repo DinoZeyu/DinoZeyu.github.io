@@ -2,7 +2,7 @@
 
 Source of <https://dinozeyu.github.io>: home page, publications, CV and a small gallery, in English and Chinese.
 
-Built with [Offprint](https://github.com/mouwumou/Offprint), the template our lab uses for personal sites (Astro, `scholar` theme). Everything personal lives in `site.yaml` and `content/`. The rest of the repository is the template as of commit `b68bff9` (2026-09-15), with one exception noted under [Deployment](#deployment).
+Built with [Offprint](https://github.com/mouwumou/Offprint), the template our lab uses for personal sites (Astro, `scholar` theme). Everything personal lives in `site.yaml`, `content/` and `extensions/`. The rest of the repository is the template as of commit `b68bff9` (2026-09-15), apart from the two local changes listed under [Upgrade from the template](#upgrade-from-the-template).
 
 ## Edit the site
 
@@ -14,6 +14,7 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | Blocks on the home page | `content/home.yaml` |
 | The Miscellanea page | `content/pages/winnie.en.md` and `content/pages/winnie.zh.md` |
 | Images and other files | `content/assets/`, published under `/assets/…` |
+| How the figure on a paper's page is drawn | `extensions/components/PublicationFigure.astro` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
@@ -34,6 +35,8 @@ Append an entry to `content/publications.yaml`:
   doi: 10.1234/example # the id, not a URL
   code: https://github.com/…
   thumbnail: assets/publications/example.png
+  figure: assets/publications/figures/example.png
+  figureCaption: 'Fig. 1: The caption printed with the figure'
   abstract: >-
     The abstract of the paper, copied word for word.
 ```
@@ -41,6 +44,7 @@ Append an entry to `content/publications.yaml`:
 - `abstract` is the paper's own abstract, not a summary of it. It is shown on the paper's page, and the same text is used for both languages. In a `>-` block, break lines at spaces only: a line break is read as one space.
 - `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, for example `https://dinozeyu.github.io/assets/…`. Those addresses need updating if the site moves to another domain.
 - Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, most of them cut from a figure of the paper itself; `gcl.png` is cut from the framework figure in the talk slides for that paper (its first four columns). Two are schematics drawn for this site, because those papers have no public PDF: `cat-net.png` and `maboost.png`. Replace them with a real figure when one is at hand.
+- `figure` is the picture on the paper's own page, between the links and the abstract; a click on it opens the image file. Use the whole figure that the thumbnail is cut from, about 1600 px wide, in `content/assets/publications/figures/`. `figureCaption` is the caption printed with that figure, in the paper's own words (only its first sentence when the caption runs long); like other text fields it takes one string or `{ en: …, zh: … }`. Both fields are optional. A paper without `figure` has no picture on its page: that is the case for the two papers whose thumbnails are schematics. A `figure` path that points to no file stops the build.
 - `Zeyu Han` in an author list is set in bold. Other spellings to match are listed under `nameVariants` in `content/profile.yaml`.
 - The BibTeX in the Cite dialog is generated from these fields. Add a `bibtex: |` block to supply your own, for example to include pages and publisher.
 
@@ -69,7 +73,7 @@ pnpm build:static    # the production build, in dist/
 
 A push to `master` runs `.github/workflows/deploy-pages.yml`, which builds the site and publishes it to GitHub Pages. This requires **Settings → Pages → Build and deployment → Source** to be set to **GitHub Actions**.
 
-That workflow is the one file that differs from the template: its trigger lists `master` next to `main`, because `master` is the default branch here.
+That workflow differs from the template's in one place: its trigger lists `master` next to `main`, because `master` is the default branch here.
 
 Two addresses of the previous site keep working through `redirects` in `site.yaml`: `/winnie.html` and `/data/Zeyu_Han_CV.pdf`.
 
@@ -81,10 +85,26 @@ bash scripts/upgrade-from-template.sh ../Offprint
 pnpm install --frozen-lockfile && pnpm sync validate && pnpm build:static
 ```
 
-The script replaces everything except `site.yaml`, `content/`, `extensions/`, `README.md`, `CLAUDE.md` and `.env*`. Two things follow from that:
+The script replaces everything except `site.yaml`, `content/`, `extensions/`, `README.md`, `CLAUDE.md` and `.env*`. This repository changes two of the files it replaces, so both changes have to be made again after an upgrade (`git diff` shows them as removed lines):
 
-- It restores the template's `deploy-pages.yml`. Add `master` back to `on.push.branches` afterwards, or pushes stop deploying the site.
-- It deletes files that the template does not have, including anything loose in the repository root. Keep your own files inside `content/`.
+- `.github/workflows/deploy-pages.yml`: add `master` back to `on.push.branches`, or pushes stop deploying the site.
+- `src/pages/[...lang]/publications/[key].astro`: the template's paper page has no place for a figure, so two lines are added to it. Without them the site still builds, but the paper pages lose their figure.
+
+  ```astro
+  import PublicationFigure from '../../../../extensions/components/PublicationFigure.astro'
+  ```
+
+  at the end of the imports, and
+
+  ```astro
+  <PublicationFigure publication={publication} lang={lang} />
+  ```
+
+  between `</header>` and the abstract.
+
+One more thing to know before running it:
+
+- It deletes files that the template does not have, including anything loose in the repository root. Keep your own files inside `content/` or `extensions/`.
 
 ## License
 

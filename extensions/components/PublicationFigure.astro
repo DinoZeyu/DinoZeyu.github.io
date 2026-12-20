@@ -1,0 +1,88 @@
+---
+// The figure on a paper's own page. Site-local: not part of the Offprint template.
+//
+// The template's paper page has no place for an image, and that page is not one of
+// the replaceable widgets, so src/pages/[...lang]/publications/[key].astro renders
+// this component through two added lines (README.md, "Local changes to the
+// template": they have to be put back after a template upgrade).
+//
+// It reads two extra fields of the entry in content/publications.yaml:
+//   figure         the image: an assets/… path, or an http(s) URL
+//   figureCaption  its caption: one text, or one per language ({ en: …, zh: … })
+// An entry without `figure` renders nothing.
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { imageMetadata } from 'astro/assets/utils'
+import siteConfig from '../../src/core/config/current'
+import { contentHref } from '../../src/core/content/asset-url'
+import type { Publication } from '../../src/core/schema'
+import { coverSource, localizedString, resolveLocalized } from '../../src/core/schema'
+
+interface Props {
+  publication: Publication
+  lang: string
+}
+
+/** The figure is never drawn taller than this (CSS px), nor wider than the image file. */
+const MAX_HEIGHT = 420
+const OPEN_LABEL: Record<string, string> = {
+  en: 'Open the figure at full size',
+  zh: '查看原图',
+}
+
+const { publication, lang } = Astro.props
+
+function invalid(message: string): never {
+  throw new Error(`content/publications.yaml, entry "${publication.key}": ${message}`)
+}
+
+const source = coverSource.optional().safeParse(publication.extra['figure'])
+if (!source.success) invalid('"figure" must be an assets/ path or an http(s) URL')
+const captionSource = localizedString.optional().safeParse(publication.extra['figureCaption'])
+if (!captionSource.success) invalid('"figureCaption" must be text, or one text per language')
+
+const fallbackLang = siteConfig.i18n.default
+const caption = resolveLocalized(captionSource.data, lang, fallbackLang)
+const title = resolveLocalized(publication.title, lang, fallbackLang) ?? publication.key
+const openLabel = OPEN_LABEL[lang] ?? 'Open the figure at full size'
+const href = source.data === undefined ? undefined : contentHref(source.data)
+
+// A local image is measured during the build: the width and height attributes keep the
+// text below from jumping when the image arrives, and a missing file stops the build
+// instead of going live as a broken picture.
+let size: { width: number; height: number } | undefined
+if (source.data?.startsWith('assets/')) {
+  const file = resolve(process.env.CONTENT_DIR ?? 'content', source.data)
+  const bytes = await readFile(file).catch(() => invalid(`"figure" file not found: ${file}`))
+  const natural = await imageMetadata(bytes, file)
+  const width = Math.min(natural.width, Math.round((MAX_HEIGHT * natural.width) / natural.height))
+  size = { width, height: Math.round((width * natural.height) / natural.width) }
+}
+---
+
+{
+  href !== undefined && (
+    <figure data-part="pub-figure" class="mt-10">
+      <a
+        href={href}
+        title={openLabel}
+        aria-label={openLabel}
+        class="block cursor-zoom-in rounded-sm border border-border bg-white p-3 transition-colors hover:border-primary"
+      >
+        <img
+          src={href}
+          alt={caption ?? title}
+          {...(size ?? {})}
+          decoding="async"
+          class:list={['mx-auto h-auto max-w-full', size === undefined && 'w-auto']}
+          style={size === undefined ? { maxHeight: `${MAX_HEIGHT}px` } : undefined}
+        />
+      </a>
+      {caption && (
+        <figcaption class="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
