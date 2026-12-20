@@ -79,3 +79,23 @@ const html = rendered?.html.replace(
     </section>
   )
 }
+
+<style>
+  /* The template's .prose lets text break anywhere, so on a phone a table cell broke in
+     the middle of a word or a number ("54." / "38"). In the report's tables words stay
+     whole, and the cells are set tighter on a narrow screen so that the tables still fit;
+     one that does not fit scrolls sideways, which .prose table already provides for. */
+  [data-part='pub-report-body'] :global(th),
+  [data-part='pub-report-body'] :global(td) {
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 30rem) {
+    [data-part='pub-report-body'] :global(table) {
+      font-size: 0.875rem;
+    }
+    [data-part='pub-report-body'] :global(th),
+    [data-part='pub-report-body'] :global(td) {
+      padding: 0.45rem 0.55rem;
+    }
+  }
+</style>

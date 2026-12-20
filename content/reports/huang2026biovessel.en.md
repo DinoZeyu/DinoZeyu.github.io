@@ -1,5 +1,6 @@
 <!-- Source: the paper's full text, arXiv:2509.23617v1. The "best other model" column of the
-table and the count for the cross-dataset tests are read from the paper's Tables 1 and 2. -->
+table, the range of the Dice scores and the count for the cross-dataset tests are read from
+the paper's Tables 1 and 2. -->
 
 BioVessel-Net extracts the main retinal vessels from optical coherence tomography angiography (OCTA) images without any labeled data. It does not classify pixels. It describes the vessels as a graph of centerline points, each with a radius, and keeps those whose radius passes a threshold taken from vessel statistics. The paper also releases RetinaMix, a dataset of 2D and 3D OCTA images.
 
@@ -24,15 +25,17 @@ RetinaMix has 550 OCTA images, 2D and 3D, from 250 subjects. Both eyes of each s
 
 ## Experiments and results
 
-BioVessel-Net is compared with 21 other models: convolutional and transformer segmentation networks, SAM and MedSAM, self-supervised and universal frameworks, GAN-based methods, and OCTA-Net, which was designed for OCTA. The test sets are RetinaMix, OCTA-500 and ROSE, at fields of view of 6 mm and 3 mm. All results are averages over ten-fold cross-validation, in percent.
+BioVessel-Net is compared with 21 other models: convolutional and transformer segmentation networks, SAM and MedSAM, self-supervised and universal frameworks, GAN-based methods, and OCTA-Net, which was designed for OCTA. The test sets are RetinaMix, OCTA-500 and ROSE, at fields of view of 6 mm and 3 mm. All results are averages over ten-fold cross-validation.
 
-| Test set | Best other model, IoU | BioVessel-Net, IoU | BioVessel-Net, Dice |
-| --- | --- | --- | --- |
-| RetinaMix, 6 mm | 96.68 (OCTA-Net) | 99.41 | 99.71 |
-| RetinaMix, 3 mm | 96.64 (U-Net++) | 98.66 | 99.33 |
-| OCTA-500, 6 mm | 97.65 (U-Net++) | 99.21 | 99.60 |
-| OCTA-500, 3 mm | 98.94 (MedSAM) | 99.42 | 99.71 |
-| ROSE, 3 mm | 97.94 (U-Net and OCTA-Net) | 99.19 | 99.59 |
+| Test set | Best other model | BioVessel-Net |
+| --- | --- | --- |
+| RetinaMix, 6 mm | 96.68 (OCTA-Net) | 99.41 |
+| RetinaMix, 3 mm | 96.64 (U-Net++) | 98.66 |
+| OCTA-500, 6 mm | 97.65 (U-Net++) | 99.21 |
+| OCTA-500, 3 mm | 98.94 (MedSAM) | 99.42 |
+| ROSE, 3 mm | 97.94 (U-Net and OCTA-Net) | 99.19 |
+
+IoU (%). The Dice scores of BioVessel-Net on the same five test sets lie between 99.33 and 99.71.
 
 - **Across datasets.** When the model is trained on one dataset and tested on another, its IoU stays between 97.38 and 99.58. It is the highest of all models in seven of the eight combinations; in the eighth, CauSSL is slightly ahead (99.12 against 98.87).
 - **Both parts matter.** On RetinaMix at 6 mm, the original CycleGAN with the depth-first search reaches an IoU of 96.23, and the modified CycleGAN with MedSAM, the best of the trained segmentors, reaches 95.33. The full model reaches 99.41.
