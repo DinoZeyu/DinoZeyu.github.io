@@ -18,6 +18,7 @@ Built with [Offprint](https://github.com/mouwumou/Offprint), the template our la
 | News on the home page | `content/news.yaml` |
 | How the figure and the report on a paper's page are drawn | `extensions/components/PublicationFigure.astro` and `PublicationReport.astro` |
 | How the News section is drawn | `extensions/widgets/news.astro` |
+| How the list of papers on the home page is drawn (year headings) | `extensions/widgets/publication-list.astro` |
 | Navigation, languages, modules, redirects | `site.yaml` |
 
 A text field takes either one string or `{ en: …, zh: … }`. Every file is checked against a schema when the site builds: a typo stops the build with a message that names the field, so a broken page is never published. `content/README.md` and `docs/CONTENT-CONTRACT.md` describe every field.
@@ -44,6 +45,7 @@ Append an entry to `content/publications.yaml`:
     The abstract of the paper, copied word for word.
 ```
 
+- `year` decides where the paper stands. The home page and the Publications page list the papers under a heading for each year, newest year first; inside a year they keep the order of this file. A paper of a new year gets its heading by itself. On the home page the headings come from `extensions/widgets/publication-list.astro`, which takes the place of the template's widget; without that file the template lists the papers there in one run, with no headings.
 - `abstract` is the paper's own abstract, not a summary of it. It is shown on the paper's page, and the same text is used for both languages. In a `>-` block, break lines at spaces only: a line break is read as one space.
 - `pdf`, `code`, `data`, `slides`, `poster`, `video` and `website` must be full URLs. A file kept in this repository goes in `content/assets/` and is linked by its public address, for example `https://dinozeyu.github.io/assets/…`. Those addresses need updating if the site moves to another domain.
 - Thumbnails are shown at 150 × 94 px and cropped to fit. The current ones are 600 × 376 px PNG or JPEG files in `content/assets/publications/`, most of them cut from a figure of the paper itself; `gcl.png` is cut from the framework figure in the talk slides for that paper (its first four columns). Three are drawings made for this site. `cat-net.png` and `maboost.png` are schematics drawn from the abstract, because those papers have no public PDF; replace them with a real figure when one is at hand. `synthetic-math.png` is a flowchart of that paper's workflow, drawn from its text (Sections 3 to 5).

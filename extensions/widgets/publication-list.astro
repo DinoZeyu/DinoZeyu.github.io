@@ -1,0 +1,66 @@
+---
+// The Publications section of the home page. Site-local: it takes the place of the
+// template's widget of the same name (src/core/components/home/PublicationList.astro);
+// the template finds it by its file name, so nothing in src/ refers to it.
+//
+// The template lists the papers in one run. Here they stand under a heading for each
+// year, newest year first, as on the Publications page. Inside a year the papers keep
+// the order they have in content/publications.yaml. The rows themselves are the
+// template's, unchanged.
+import PlainSection from '../../src/core/components/home/PlainSection.astro'
+import PublicationRowBuiltin from '../../src/core/components/PublicationRow.astro'
+import siteConfig from '../../src/core/config/current'
+import { langPrefix } from '../../src/core/config/nav'
+import { useTranslations } from '../../src/core/i18n'
+import type { Publication } from '../../src/core/schema'
+import { resolveWidget } from '../../src/core/widgets/registry'
+
+interface Props {
+  lang: string
+  title: string
+  publications: Publication[]
+}
+
+const { lang, title, publications } = Astro.props
+const t = useTranslations(lang)
+const prefix = langPrefix(siteConfig, lang)
+// publications.detail: false — plain titles, no per-publication pages.
+const detail = siteConfig.modules.publications.detail !== false
+const PublicationRow = resolveWidget('publication-row', PublicationRowBuiltin)
+const years = [...new Set(publications.map((pub) => pub.year))].sort((a, b) => b - a)
+---
+
+<PlainSection
+  part="publication-list"
+  title={title}
+  moreHref={`${prefix}/publications`}
+  moreLabel={t('home.allPublications')}
+>
+  <div class="space-y-9">
+    {
+      years.map((year) => (
+        <section data-part="pub-year-group" data-year={year}>
+          <h3
+            data-part="pub-year"
+            class="font-serif text-lg font-semibold text-muted-foreground tabular-nums"
+          >
+            {year}
+          </h3>
+          <div data-part="pub-list" class="mt-3 space-y-7">
+            {publications
+              .filter((pub) => pub.year === year)
+              .map((pub) => (
+                <PublicationRow
+                  publication={pub}
+                  lang={lang}
+                  thumbnail
+                  cite
+                  href={detail ? `${prefix}/publications/${pub.key}` : undefined}
+                />
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</PlainSection>

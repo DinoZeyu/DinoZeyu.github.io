@@ -10,7 +10,8 @@ sections:
   # shown (there is no page with the older ones). Format: README.md.
   - type: news
     count: 5
-  # Every entry of content/publications.yaml. With `selectedOnly: true` only the
+  # Every entry of content/publications.yaml, under a heading for each year (drawn by
+  # extensions/widgets/publication-list.astro). With `selectedOnly: true` only the
   # entries marked `selected: true` are listed and the rest stay on /publications.
   - type: publication-list
     title: { en: Publications, zh: 论文 }

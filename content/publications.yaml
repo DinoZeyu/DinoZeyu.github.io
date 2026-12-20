@@ -1,7 +1,8 @@
 # Publications. This one file feeds the home page list, the Publications page,
 # each paper's own page (/publications/<key>) with its Cite dialog, and the CV.
 #
-# Order: newest year first; inside a year, the order written here.
+# Order: newest year first; inside a year, the order written here. The home page and
+# the Publications page print each year as a heading above its papers.
 # Per entry:
 #   key        lowercase id; becomes the page address and the BibTeX key
 #   authors    in byline order; your own name is bolded (profile.yaml nameVariants)
