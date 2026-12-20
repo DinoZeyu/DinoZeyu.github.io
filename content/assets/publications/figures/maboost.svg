@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 376" width="600" height="376" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" text-anchor="middle">
+  <!-- Schematic of MaBoost, drawn for dinozeyu.github.io from the paper's abstract.
+       It is not a figure of the paper. Only what the abstract states is drawn:
+       historical trading sequences, a Mamba-based structured state space encoder,
+       the compact sequence representation it produces, and an XGBoost classifier
+       (gradient boosted decision trees) that detects delayed trading violations. -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c8ebf"/></marker>
+  </defs>
+  <rect width="600" height="376" fill="#fff"/>
+
+  <!-- trading sequence -->
+  <rect x="18" y="86" width="136" height="196" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <rect x="24" y="94" width="124" height="24" rx="5" fill="#fff" stroke="#111" stroke-width="1.3"/>
+  <text x="86" y="111" font-size="13.5">Trading sequence</text>
+  <path d="M32 206H140" stroke="#9aa5b1" stroke-width="1.2"/>
+  <path d="M32 132V206" stroke="#9aa5b1" stroke-width="1.2"/>
+  <polyline points="36,190 49,172 62,181 75,152 88,163 101,141 114,156 127,134 138,147" fill="none" stroke="#2f6db5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#2f6db5"><circle cx="36" cy="190" r="2.8"/><circle cx="49" cy="172" r="2.8"/><circle cx="62" cy="181" r="2.8"/><circle cx="75" cy="152" r="2.8"/><circle cx="88" cy="163" r="2.8"/><circle cx="101" cy="141" r="2.8"/><circle cx="114" cy="156" r="2.8"/><circle cx="127" cy="134" r="2.8"/><circle cx="138" cy="147" r="2.8"/></g>
+  <g fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3">
+    <rect x="30" y="228" width="22" height="22" rx="2"/><rect x="56" y="228" width="22" height="22" rx="2"/><rect x="82" y="228" width="22" height="22" rx="2"/><rect x="120" y="228" width="22" height="22" rx="2"/>
+  </g>
+  <g font-size="12" font-style="italic" fill="#1b2a41">
+    <text x="41" y="243">x<tspan font-size="8.5" dy="2.5">1</tspan></text>
+    <text x="67" y="243">x<tspan font-size="8.5" dy="2.5">2</tspan></text>
+    <text x="93" y="243">x<tspan font-size="8.5" dy="2.5">3</tspan></text>
+    <text x="131" y="243">x<tspan font-size="8.5" dy="2.5">T</tspan></text>
+  </g>
+  <text x="112" y="242" font-size="12" fill="#1b2a41">···</text>
+  <text x="86" y="270" font-size="11.5" fill="#5b6672">time steps</text>
+
+  <!-- Mamba encoder: a state carried along the sequence, summarised into one compact vector -->
+  <rect x="190" y="96" width="152" height="176" rx="8" fill="#f3f8ff" stroke="#6c8ebf" stroke-width="1.6"/>
+  <text x="266" y="121" font-size="14.5" font-weight="600">Mamba Encoder</text>
+  <text x="266" y="138" font-size="11.5" fill="#5b6672">structured state space</text>
+  <g fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3">
+    <rect x="204" y="154" width="24" height="24" rx="3"/><rect x="240" y="154" width="24" height="24" rx="3"/><rect x="304" y="154" width="24" height="24" rx="3"/>
+  </g>
+  <g font-size="12" font-style="italic" fill="#1b2a41">
+    <text x="216" y="170">h<tspan font-size="8.5" dy="2.5">1</tspan></text>
+    <text x="252" y="170">h<tspan font-size="8.5" dy="2.5">2</tspan></text>
+    <text x="316" y="170">h<tspan font-size="8.5" dy="2.5">T</tspan></text>
+  </g>
+  <text x="284" y="170" font-size="12" fill="#1b2a41">···</text>
+  <g fill="none" stroke="#6c8ebf" stroke-width="1.4" marker-end="url(#s)">
+    <path d="M228 166H239"/><path d="M264 166H273"/><path d="M294 166H303"/>
+  </g>
+  <path d="M204 184V190H328V184M266 190V199" fill="none" stroke="#111" stroke-width="1.3"/>
+  <g fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2">
+    <rect x="229.5" y="201" width="13" height="13"/><rect x="244.5" y="201" width="13" height="13"/><rect x="259.5" y="201" width="13" height="13"/><rect x="274.5" y="201" width="13" height="13"/><rect x="289.5" y="201" width="13" height="13"/>
+  </g>
+  <text x="266" y="235" font-size="11.5" fill="#5b6672">compact sequence</text>
+  <text x="266" y="250" font-size="11.5" fill="#5b6672">representation</text>
+
+  <!-- XGBoost: an additive ensemble of decision trees -->
+  <rect x="378" y="40" width="204" height="214" rx="10" fill="#f6faf2" stroke="#82b366" stroke-width="1.6"/>
+  <text x="480" y="64" font-size="14.5" font-weight="600">XGBoost</text>
+  <text x="480" y="81" font-size="11.5" fill="#5b6672">gradient boosted decision trees</text>
+  <g fill="none" stroke="#111" stroke-width="1.2">
+    <path d="M414 104L400 132M414 104L428 132M400 132L392 160M400 132L408 160M428 132L420 160M428 132L436 160"/>
+    <path d="M480 104L466 132M480 104L494 132M466 132L458 160M466 132L474 160M494 132L486 160M494 132L502 160"/>
+    <path d="M546 104L532 132M546 104L560 132M532 132L524 160M532 132L540 160M560 132L552 160M560 132L568 160"/>
+  </g>
+  <g fill="#d5e8d4" stroke="#82b366" stroke-width="1.4">
+    <circle cx="414" cy="104" r="7"/><circle cx="400" cy="132" r="6"/><circle cx="428" cy="132" r="6"/>
+    <circle cx="480" cy="104" r="7"/><circle cx="466" cy="132" r="6"/><circle cx="494" cy="132" r="6"/>
+    <circle cx="546" cy="104" r="7"/><circle cx="532" cy="132" r="6"/><circle cx="560" cy="132" r="6"/>
+  </g>
+  <g fill="#fff2cc" stroke="#d6b656" stroke-width="1.3">
+    <rect x="387.5" y="156" width="9" height="9"/><rect x="403.5" y="156" width="9" height="9"/><rect x="415.5" y="156" width="9" height="9"/><rect x="431.5" y="156" width="9" height="9"/>
+    <rect x="453.5" y="156" width="9" height="9"/><rect x="469.5" y="156" width="9" height="9"/><rect x="481.5" y="156" width="9" height="9"/><rect x="497.5" y="156" width="9" height="9"/>
+    <rect x="519.5" y="156" width="9" height="9"/><rect x="535.5" y="156" width="9" height="9"/><rect x="547.5" y="156" width="9" height="9"/><rect x="563.5" y="156" width="9" height="9"/>
+  </g>
+  <g font-size="17" fill="#111"><text x="447" y="138">+</text><text x="513" y="138">+</text></g>
+  <g font-size="12" font-style="italic" fill="#1b2a41">
+    <text x="414" y="185">f<tspan font-size="8.5" dy="2.5">1</tspan></text>
+    <text x="480" y="185">f<tspan font-size="8.5" dy="2.5">2</tspan></text>
+    <text x="546" y="185">f<tspan font-size="8.5" dy="2.5">M</tspan></text>
+  </g>
+  <path d="M414 194V204H546V194M480 194V204M480 204V212" fill="none" stroke="#111" stroke-width="1.3"/>
+  <circle cx="480" cy="228" r="15" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="480" y="234" font-size="17">Σ</text>
+
+  <!-- output -->
+  <rect x="398" y="290" width="164" height="44" rx="6" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="480" y="317" font-size="15">Violation detection</text>
+
+  <!-- wires -->
+  <g fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)">
+    <path d="M154 184H189"/>
+    <path d="M342 184H377"/>
+    <path d="M480 243V289"/>
+  </g>
+</svg>

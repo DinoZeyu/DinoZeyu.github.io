@@ -69,7 +69,11 @@
   selected: true
   award: 'Equal contribution: Zeyu Han and Cheng Huang'
   arxiv: '2503.18297'
+  # Both pictures are a schematic drawn for this site from the abstract, not a figure of
+  # the paper (source: figures/cat-net.svg). Replace them when the paper's figure is at hand.
   thumbnail: assets/publications/cat-net.png
+  figure: assets/publications/figures/cat-net.png
+  figureCaption: { en: 'Schematic overview of CAT-Net', zh: 'CAT-Net 结构示意图' }
   abstract: >-
     Medical report generation requires specialized expertise that general large models
     often fail to accurately capture. Moreover, the inherent repetition and similarity in
@@ -277,7 +281,11 @@
   venue: IEEE 9th International Conference on Pattern Recognition and Artificial Intelligence (PRAI)
   type: conference
   doi: 10.1109/prai70962.2026.11809241
+  # Both pictures are a schematic drawn for this site from the abstract, not a figure of
+  # the paper (source: figures/maboost.svg). Replace them when the paper's figure is at hand.
   thumbnail: assets/publications/maboost.png
+  figure: assets/publications/figures/maboost.png
+  figureCaption: { en: 'Schematic overview of MaBoost', zh: 'MaBoost 结构示意图' }
   abstract: >-
     Timely disclosure compliance is essential for maintaining fairness in financial
     markets, yet detecting delayed trading violations at scale remains a challenging
